@@ -1,0 +1,95 @@
+{
+  "profileId": "axis--rewards--v1-draft",
+  "catalogId": "axis--rewards",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "₹0.20 per point"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "General spend",
+      "priority": 10,
+      "rateText": "2 EDGE points per ₹125",
+      "earn": {
+        "kind": "per_spend",
+        "points": 2.0,
+        "per": 125.0,
+        "unitText": "EDGE points"
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Apparel and departmental stores",
+      "priority": 20,
+      "rateText": "10X EDGE points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 7000.0,
+        "unit": "inr_unverified",
+        "period": "CYCLE",
+        "capText": "₹7,000",
+        "capPeriodText": "per statement month"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "Swiggy",
+      "priority": 30,
+      "rateText": "₹150 instant discount",
+      "earn": {
+        "kind": "text",
+        "value": null
+      },
+      "cap": {
+        "amount": 500.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹500",
+        "capPeriodText": "per calendar month"
+      },
+      "exclusionsText": "minimum transaction ₹500"
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r3",
+      "text": "minimum transaction ₹500"
+    }
+  ],
+  "milestones": [
+    {
+      "period": "per statement cycle",
+      "spendText": "₹30,000",
+      "rewardText": "1,500 EDGE points"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": "2 per quarter; needs ₹50,000 eligible spend in previous 3 calendar months",
+  "fuelSurchargeText": "1%, max ₹400 per statement cycle",
+  "forexText": "3.50%",
+  "welcomeBenefitsText": "5,000 EDGE points on cumulative net spends of ₹1,000 within 30 days",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "The ₹7,000 cap on the 10X row is a spend cap or a points cap; unit unclear.",
+    "Annual-fee waiver condition not found on the page.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

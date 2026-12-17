@@ -1,0 +1,110 @@
+{
+  "profileId": "yes--ace--v1-draft",
+  "catalogId": "yes--ace",
+  "status": "draft",
+  "version": 1,
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review yet"
+  },
+  "reward": {
+    "unit": "points",
+    "pointValueInr": null
+  },
+  "earnRules": [
+    {
+      "id": "online",
+      "label": "Online shopping",
+      "priority": 10,
+      "match": {
+        "categories": [
+          "Shopping"
+        ]
+      },
+      "earn": {
+        "kind": "per_spend",
+        "value": {
+          "points": 8,
+          "per": 200
+        }
+      },
+      "cap": {
+        "amount": 5000,
+        "unit": "UNCLEAR_UNIT",
+        "period": "CYCLE"
+      },
+      "note": "Extraction: 8 points per ₹200, cap 5000 per statement cycle (unit unknown)."
+    },
+    {
+      "id": "offline",
+      "label": "Offline shopping",
+      "priority": 20,
+      "match": {
+        "categories": [
+          "Shopping"
+        ]
+      },
+      "earn": {
+        "kind": "per_spend",
+        "value": {
+          "points": 4,
+          "per": 200
+        }
+      },
+      "cap": {
+        "amount": 5000,
+        "unit": "UNCLEAR_UNIT",
+        "period": "CYCLE"
+      },
+      "note": null
+    },
+    {
+      "id": "util",
+      "label": "Utility spends",
+      "priority": 30,
+      "match": {
+        "categories": [
+          "Bills"
+        ]
+      },
+      "earn": {
+        "kind": "per_spend",
+        "value": {
+          "points": 2,
+          "per": 200
+        }
+      },
+      "cap": {
+        "amount": 150,
+        "unit": "UNCLEAR_UNIT",
+        "period": "CYCLE"
+      },
+      "note": "Excludes EMI on Call and Instant EMI."
+    }
+  ],
+  "exclusions": [],
+  "milestones": [],
+  "feeWaiver": {
+    "note": "First-year fee reversed on ₹5,000 spend within one month; renewal fee reversed on ₹50,000 spend in the 12 months before renewal.",
+    "annualFee": 499,
+    "waiverSpend": 50000
+  },
+  "entitlements": [],
+  "fuelSurcharge": {
+    "percent": 1,
+    "txnMin": 400,
+    "txnMax": 5000,
+    "cap": 100,
+    "capPeriod": "UNKNOWN"
+  },
+  "forexMarkup": "2.75%",
+  "welcomeBenefits": null,
+  "network": "Visa / MasterCard / RuPay",
+  "reviewFlags": [
+    "Numbers come from the official product page extraction only (8 points per ₹200 online, ₹100 fuel waiver cap). Confirm in the issuer's MITC before approval.",
+    "Cap units are ambiguous (points vs rupees). Point value in rupees is not stated.",
+    "'Select categories as specified' exclusions are not captured."
+  ]
+}

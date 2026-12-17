@@ -1,0 +1,142 @@
+{
+  "profileId": "hsbc--live-plus--v1",
+  "catalogId": "hsbc--live-plus",
+  "status": "approved",
+  "version": 1,
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review yet"
+  },
+  "reward": {
+    "unit": "cashback",
+    "pointValueInr": null
+  },
+  "earnRules": [
+    {
+      "id": "accel",
+      "label": "Dining, food delivery, groceries, shopping, utilities",
+      "priority": 10,
+      "match": {
+        "categories": [
+          "Food & Dining",
+          "Groceries",
+          "Shopping",
+          "Bills"
+        ]
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 10
+      },
+      "cap": {
+        "amount": 1200,
+        "unit": "inr_reward",
+        "period": "MONTH"
+      },
+      "note": "Amazon, Flipkart, Myntra shopping earns 1.5% instead."
+    },
+    {
+      "id": "marketplaces",
+      "label": "Amazon, Flipkart, Myntra",
+      "priority": 5,
+      "match": {
+        "merchants": [
+          "amazon",
+          "flipkart",
+          "myntra"
+        ]
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 1.5
+      },
+      "cap": null,
+      "note": "Evaluate before the 10% rule for these merchants."
+    },
+    {
+      "id": "base",
+      "label": "Most other spends",
+      "priority": 999,
+      "match": {
+        "categories": []
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 1.5
+      },
+      "cap": null,
+      "note": null
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "x-base",
+      "label": "No cashback on listed categories",
+      "match": {
+        "categories": [
+          "Fuel",
+          "Wallet",
+          "B2B",
+          "Education",
+          "Government",
+          "Insurance",
+          "Jewellery",
+          "Gambling",
+          "Tolls",
+          "Cash withdrawal"
+        ]
+      },
+      "appliesTo": [
+        "earn"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m-first30",
+      "label": "First 30 days spend",
+      "metric": "total_spend",
+      "period": "FIRST_30_DAYS",
+      "tiers": [
+        {
+          "threshold": 25000,
+          "reward": "₹1,000 cashback"
+        }
+      ]
+    }
+  ],
+  "feeWaiver": {
+    "annualFee": 999,
+    "waiverSpend": 200000,
+    "period": "CARD_YEAR"
+  },
+  "entitlements": [
+    {
+      "id": "lounge-dom",
+      "label": "Domestic lounge visits",
+      "count": 2,
+      "period": "YEAR",
+      "tracking": "manual"
+    },
+    {
+      "id": "lounge-intl",
+      "label": "International lounge visits",
+      "count": 1,
+      "period": "YEAR",
+      "tracking": "manual"
+    }
+  ],
+  "fuelSurcharge": {
+    "note": "₹250 cashback on contactless fuel purchases when spending ₹10,000 per quarter."
+  },
+  "forexMarkup": "1.99%",
+  "welcomeBenefits": "Starbucks tasting, ₹200 off next purchase, ₹250 Amazon e-gift voucher on application",
+  "network": "Visa Infinite (as extracted)",
+  "reviewFlags": [
+    "'Per month' for the ₹1,200 cap: calendar month vs statement month not stated.",
+    "Confirm network (page extraction says Visa Infinite).",
+    "Fuel cashback condition is an unusual quarterly structure; verify before modelling."
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "profileId": "hsbc--rupay-platinum--v1-draft",
+  "catalogId": "hsbc--rupay-platinum",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hsbc.bank.in/credit-cards/products/rupay-platinum-credit-card/",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "General spend",
+      "priority": 10,
+      "rateText": "2 reward points per INR 150",
+      "earn": {
+        "kind": "per_spend",
+        "points": 2.0,
+        "per": 150.0,
+        "unitText": "reward points"
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "International point-of-sale",
+      "priority": 20,
+      "rateText": "5% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 15000.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "INR 15,000",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [
+    {
+      "period": "30 days after getting the card",
+      "spendText": "INR 5,000",
+      "rewardText": "INR 500 cashback"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": null,
+  "fuelSurchargeText": "Annual savings of up to INR 3,000 on fuel surcharges (no per-transaction range stated)",
+  "forexText": "0%",
+  "welcomeBenefitsText": "INR 250 Amazon e-gift voucher on online application with video verification; 2 months EazyDiner membership on activation",
+  "network": "JCB (as extracted; card is branded RuPay)",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Fees not on the page text; the page meta says no annual fee. Confirm joining fee.",
+    "Network 'JCB' looks wrong for a RuPay card; confirm.",
+    "Reward point rupee value not stated.",
+    "The INR 15,000 cap is a monthly cap of unclear unit.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "profileId": "hdfc--moneyback-plus--v1-draft",
+  "catalogId": "hdfc--moneyback-plus",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "1 CashPoint = up to ₹0.25"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Select merchants (e.g. Amazon, Flipkart, Swiggy)",
+      "priority": 10,
+      "rateText": "10X CashPoints",
+      "earn": {
+        "kind": "multiplier",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 2.5,
+        "unit": "UNKNOWN",
+        "period": "UNKNOWN",
+        "capText": "up to 2.5% valueback",
+        "capPeriodText": null
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Other spends",
+      "priority": 20,
+      "rateText": "2 CashPoints per ₹200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 2.0,
+        "per": 200.0,
+        "unitText": "CashPoints"
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [
+    {
+      "period": "Quarterly",
+      "spendText": "₹50,000",
+      "rewardText": "₹500 gift voucher"
+    },
+    {
+      "period": "Yearly",
+      "spendText": "International spends ₹1,50,000 after activating the vacation/travel program",
+      "rewardText": "₹2,000 travel voucher"
+    }
+  ],
+  "feeWaiverText": "Spend ₹50,000 or more in a year before renewal date",
+  "loungeText": null,
+  "fuelSurchargeText": "1% for ₹400 to ₹5,000 transactions, max ₹250 per statement cycle",
+  "forexText": null,
+  "welcomeBenefitsText": "₹500 bonus points on first international transaction (once, first year)",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "The extractor put the international cashback in the forex field; stored separately here.",
+    "'10X on select merchants, up to 2.5% valueback' needs the merchant list and any caps from the MITC.",
+    "Renewal fee (₹500) now confirmed by the product page.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

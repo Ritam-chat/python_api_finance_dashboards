@@ -1,0 +1,99 @@
+{
+  "profileId": "hsbc--rupay-cashback--v1-draft",
+  "catalogId": "hsbc--rupay-cashback",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hsbc.bank.in/credit-cards/products/rupay-cashback-credit-card/",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Dining, food delivery, grocery",
+      "priority": 10,
+      "rateText": "10% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 400.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "INR 400",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "cashback depends on MCC categorisation; exclusions include fuel, e-wallets, property management fees, rentals and some other MCCs"
+    },
+    {
+      "id": "r2",
+      "label": "All other eligible spends",
+      "priority": 20,
+      "rateText": "1% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "International point-of-sale transactions",
+      "priority": 30,
+      "rateText": "5% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 15000.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "INR 15,000",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "0% forex markup stated to apply until 31 January 2027"
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "cashback depends on MCC categorisation; exclusions include fuel, e-wallets, property management fees, rentals and some other MCCs"
+    },
+    {
+      "ruleId": "r3",
+      "text": "0% forex markup stated to apply until 31 January 2027"
+    }
+  ],
+  "milestones": [
+    {
+      "period": "30 days",
+      "spendText": "INR 10,000",
+      "rewardText": "INR 500 cashback"
+    }
+  ],
+  "feeWaiverText": "Waived if you spend more than INR 2,00,000 per year",
+  "loungeText": "Up to 2 local visits per quarter and 2 international visits per year",
+  "fuelSurchargeText": null,
+  "forexText": "0% (until 31 January 2027)",
+  "welcomeBenefitsText": "INR 500 cashback on INR 10,000 spend within 30 days; INR 250 Amazon e-gift voucher for video verification; EazyDiner membership on activation",
+  "network": "JCB (as extracted; card is branded RuPay)",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Network 'JCB' looks wrong for a RuPay card; confirm.",
+    "The INR 400 monthly cap on the 10% row: unit unclear (cashback vs spend).",
+    "Zero forex markup is time-limited (until 31 Jan 2027); store an end date, do not treat it as permanent.",
+    "Compare page shows no fee; the product page shows INR 499.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

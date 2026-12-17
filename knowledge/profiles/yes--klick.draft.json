@@ -1,0 +1,110 @@
+{
+  "profileId": "yes--klick--v1-draft",
+  "catalogId": "yes--klick",
+  "status": "approved",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/klick-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "unit": "cashback",
+    "pointValueInr": 1.0,
+    "pointValueText": "2-5% Kiwi cashback on ₹100 denominations"
+  },
+  "earnRules": [
+    {
+      "id": "r1_upi",
+      "label": "Kiwi UPI Scan & Pay (multiples of ₹100; 2% base, up to 5% on ₹1.5L/yr milestone)",
+      "priority": 10,
+      "match": {
+        "modes": ["UPI"],
+        "all": true
+      },
+      "rateText": "2% base (up to 5% on ₹1.5L/yr) per ₹100",
+      "earn": {
+        "kind": "per_spend",
+        "points": 2.0,
+        "per": 100.0,
+        "unitText": "INR"
+      },
+      "cap": null,
+      "rounding": "floor",
+      "exclusionsText": "Fuel, Utilities, Govt, Rent, Wallet, Financial Services, Insurance, Education, Jewellery, Agriculture, B2B, EMI, P2P"
+    },
+    {
+      "id": "r2_non_upi",
+      "label": "Non-UPI eligible spends",
+      "priority": 999,
+      "match": {
+        "all": true
+      },
+      "rateText": "2 YES Rewardz per ₹200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 2.0,
+        "per": 200.0,
+        "unitText": "YES Rewardz"
+      },
+      "cap": {
+        "amount": 150.0,
+        "unit": "inr_reward",
+        "period": "CYCLE",
+        "capText": "INR 150",
+        "capPeriodText": "statement cycle"
+      },
+      "rounding": "floor",
+      "exclusionsText": "rent, wallet, fuel, government, cash advances, EMI, fees"
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "x-klick",
+      "label": "Excluded Kiwi Klick categories",
+      "match": {
+        "categories": [
+          "Fuel",
+          "Utilities",
+          "Bills",
+          "Government",
+          "Rent",
+          "Wallet",
+          "Financial Services",
+          "Insurance",
+          "Education",
+          "Jewellery",
+          "Agriculture",
+          "B2B",
+          "Tolls",
+          "Cash withdrawal"
+        ]
+      },
+      "appliesTo": ["earn"]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "kiwi_150k",
+      "label": "Kiwi Neon 5% cashback milestone (₹1.5L/yr, then 2%)",
+      "spendTarget": 150000,
+      "period": "CARD_YEAR"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": null,
+  "fuelSurchargeText": "1% (no range or cap stated)",
+  "forexText": null,
+  "welcomeBenefitsText": null,
+  "network": "RuPay",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Thin extraction: the page meta advertises UPI cashback, but no UPI rate, cap or non-UPI base rate was captured. Use the MITC.",
+    "Extractor attached the 2 points per INR 200 rate to utility spends only; it may be the general non-UPI rate.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "profileId": "hdfc--swiggy-black--v1-draft",
+  "catalogId": "hdfc--swiggy-black",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Swiggy app transactions",
+      "priority": 10,
+      "rateText": "10% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 10.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Select online spends",
+      "priority": 20,
+      "rateText": "5% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "Other categories",
+      "priority": 30,
+      "rateText": "1% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [],
+  "feeWaiverText": "Joining fee waived on ₹75,000 spend in first 90 days; renewal fee waived on ₹2,00,000 spend in a year",
+  "loungeText": null,
+  "fuelSurchargeText": null,
+  "forexText": null,
+  "welcomeBenefitsText": "Complimentary Swiggy BLCK membership for 3 months",
+  "network": "Mastercard",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "No caps, exclusions or point values stated on the product page extract; read the issuer's terms before relying on any rate.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

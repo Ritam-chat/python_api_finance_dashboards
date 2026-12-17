@@ -1,0 +1,71 @@
+{
+  "profileId": "hsbc--visa-platinum--v1-draft",
+  "catalogId": "hsbc--visa-platinum",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "General spend",
+      "priority": 10,
+      "rateText": "2 reward points per INR 150",
+      "earn": {
+        "kind": "per_spend",
+        "points": 2.0,
+        "per": 150.0,
+        "unitText": "reward points"
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Hotels, flights, car rentals via Travel with Points",
+      "priority": 20,
+      "rateText": "up to 6 times the reward points",
+      "earn": {
+        "kind": "text",
+        "value": null
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [
+    {
+      "period": "first 30 days",
+      "spendText": "INR 5,000",
+      "rewardText": "2,000 reward points"
+    },
+    {
+      "period": "quarterly",
+      "spendText": "INR 10,000",
+      "rewardText": "INR 250 cashback on contactless fuel purchases"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": null,
+  "fuelSurchargeText": "Up to INR 250 on fuel payments between INR 400 and INR 4,000",
+  "forexText": null,
+  "welcomeBenefitsText": "2 months EazyDiner membership; INR 250 Amazon e-gift card on online application with video verification",
+  "network": "Visa",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Reward point rupee value not stated.",
+    "Cap period for the INR 250 fuel waiver (per cycle, per month) not stated.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

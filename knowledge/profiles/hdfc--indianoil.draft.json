@@ -1,0 +1,137 @@
+{
+  "profileId": "hdfc--indianoil--v1-draft",
+  "catalogId": "hdfc--indianoil",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "₹0.20 for cashback redemption"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Fuel at IndianOil outlets",
+      "priority": 10,
+      "rateText": "5% fuel points",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 250.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "250 fuel points",
+        "capPeriodText": "first 6 months"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Fuel at IndianOil outlets",
+      "priority": 20,
+      "rateText": "5% fuel points",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 150.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "150 fuel points",
+        "capPeriodText": "after first 6 months (as extracted; period unclear)"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "Groceries",
+      "priority": 30,
+      "rateText": "5%",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 100.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "100 fuel points",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r4",
+      "label": "Utilities and bill payments",
+      "priority": 40,
+      "rateText": "5%",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 100.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "100 fuel points",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r5",
+      "label": "Other purchases incl. UPI",
+      "priority": 50,
+      "rateText": "1 fuel point per ₹150",
+      "earn": {
+        "kind": "per_spend",
+        "points": 1.0,
+        "per": 150.0,
+        "unitText": "fuel point"
+      },
+      "cap": {
+        "amount": 250.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "250 fuel points",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "rental and government payments"
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r5",
+      "text": "rental and government payments"
+    }
+  ],
+  "milestones": [
+    {
+      "period": "within 37 days of issuance",
+      "spendText": "1 transaction",
+      "rewardText": "₹250 voucher"
+    }
+  ],
+  "feeWaiverText": "Spend ₹50,000 or above in the first year for renewal fee waiver",
+  "loungeText": null,
+  "fuelSurchargeText": "1%, min ₹400 per transaction, max ₹250 per cycle",
+  "forexText": "3.5%",
+  "welcomeBenefitsText": "Complimentary IndianOil XTRAREWARDS membership; ₹250 voucher on a transaction within 37 days",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "The fuel cap rows (first 6 months vs afterwards) are described unclearly in the extraction and the period of the second row is not stated. Read the MITC before modelling.",
+    "The page also advertises up to 50 litres of free fuel per year, not captured as a rule.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

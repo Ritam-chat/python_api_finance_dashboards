@@ -1,0 +1,109 @@
+{
+  "profileId": "axis--airtel--v1-draft",
+  "catalogId": "axis--airtel",
+  "status": "approved",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Airtel mobile, broadband, WiFi, DTH bills via Airtel Thanks app",
+      "priority": 10,
+      "rateText": "25%",
+      "earn": {
+        "kind": "percent",
+        "value": 25.0
+      },
+      "cap": {
+        "amount": 250.0,
+        "unit": "inr_reward",
+        "period": "MONTH",
+        "capText": "₹250 per statement month",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "excluded MCC categories"
+    },
+    {
+      "id": "r2",
+      "label": "Utility bills (gas, electricity etc.) via Airtel Thanks app",
+      "priority": 20,
+      "rateText": "10%",
+      "earn": {
+        "kind": "percent",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 250.0,
+        "unit": "inr_reward",
+        "period": "MONTH",
+        "capText": "₹250 per statement month",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "Zomato, Blinkit, District movies",
+      "priority": 30,
+      "rateText": "10% value back",
+      "earn": {
+        "kind": "percent",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 200.0,
+        "unit": "inr_reward",
+        "period": "MONTH",
+        "capText": "₹200 per partner per month; minimum order value ₹499 for Zomato and Blinkit",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r4",
+      "label": "All other spends",
+      "priority": 40,
+      "rateText": "1%",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": "excluded MCC categories"
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "excluded MCC categories"
+    },
+    {
+      "ruleId": "r4",
+      "text": "excluded MCC categories"
+    }
+  ],
+  "milestones": [],
+  "feeWaiverText": "Waived on annual spends above ₹2,00,000; rent, wallet load and gift card spends not counted",
+  "loungeText": null,
+  "fuelSurchargeText": "1% for transactions ₹400 to ₹4000, maximum ₹500 per statement",
+  "forexText": "3.50%",
+  "welcomeBenefitsText": "₹250 Amazon e-voucher on first transaction within 30 days",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "The 25% and 10% caps depend on the base cashback earned that month, so they cannot be modelled as a fixed rupee cap without extra logic.",
+    "Only payments made through the Airtel Thanks app qualify, a channel condition that category alone cannot express.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "profileId": "yes--elite-plus--v1-draft",
+  "catalogId": "yes--elite-plus",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Online shopping",
+      "priority": 10,
+      "rateText": "12 YES Rewardz points per INR 200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 12.0,
+        "per": 200.0,
+        "unitText": "YES Rewardz points"
+      },
+      "cap": {
+        "amount": 12000.0,
+        "unit": "UNKNOWN",
+        "period": "CYCLE",
+        "capText": "12000",
+        "capPeriodText": "per statement cycle"
+      },
+      "exclusionsText": "select categories"
+    },
+    {
+      "id": "r2",
+      "label": "Offline shopping",
+      "priority": 20,
+      "rateText": "6 YES Rewardz points per INR 200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 6.0,
+        "per": 200.0,
+        "unitText": "YES Rewardz points"
+      },
+      "cap": null,
+      "exclusionsText": "select categories"
+    },
+    {
+      "id": "r3",
+      "label": "Select categories",
+      "priority": 30,
+      "rateText": "4 YES Rewardz points per INR 200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 4.0,
+        "per": 200.0,
+        "unitText": "YES Rewardz points"
+      },
+      "cap": null,
+      "exclusionsText": "rental, wallet, fuel, government, marketing/advertising, cash withdrawals, post-purchase EMI and Instant EMI, insurance, education, railways, toll, ferry, jewellery"
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "select categories"
+    },
+    {
+      "ruleId": "r2",
+      "text": "select categories"
+    },
+    {
+      "ruleId": "r3",
+      "text": "rental, wallet, fuel, government, marketing/advertising, cash withdrawals, post-purchase EMI and Instant EMI, insurance, education, railways, toll, ferry, jewellery"
+    }
+  ],
+  "milestones": [],
+  "feeWaiverText": "First year: total retail spends of INR 20,000 within one month; renewal: INR 2,00,000 in a year",
+  "loungeText": "International lounge access; refundable authorization of $1 per eligible card",
+  "fuelSurchargeText": "Total waiver capped at INR 125; transaction range INR 400 to INR 5,000",
+  "forexText": "2.75%",
+  "welcomeBenefitsText": null,
+  "network": "Mastercard / Visa / RuPay",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Cap unit for the 12000 online cap is unclear (points vs spend).",
+    "Rupee value per YES Rewardz point is not stated on the page.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

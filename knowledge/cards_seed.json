@@ -1,0 +1,848 @@
+{
+  "generatedOn": "2026-11-29",
+  "tierRule": "low: fee up to \u20b9500 or lifetime free; medium: \u20b9501 to \u20b91,500; premium and travel-heavy cards excluded",
+  "cards": [
+    {
+      "catalogId": "axis--ace",
+      "issuer": "AXIS",
+      "product": "ACE",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+      "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/ace.webp?sfvrsn=750b2a98_1",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b9499",
+      "standardAnnualFee": "\u20b9499",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "ACE",
+          "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/ace.webp?sfvrsn=750b2a98_1",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "axis--flipkart",
+      "issuer": "AXIS",
+      "product": "Flipkart Axis Bank",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+      "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/flipkart.webp?sfvrsn=7e61908d_3",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b9500",
+      "standardAnnualFee": "\u20b9500",
+      "feeWaiverCondition": "\u20b93,50,000 annual spend",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Flipkart Axis Bank",
+          "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/flipkart.webp?sfvrsn=7e61908d_3",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "axis--airtel",
+      "issuer": "AXIS",
+      "product": "Airtel Axis Bank",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+      "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/airtel.webp?sfvrsn=3cedec32_1",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b9500",
+      "standardAnnualFee": "\u20b9500",
+      "feeWaiverCondition": "\u20b92,00,000 annual spend",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Airtel Axis Bank",
+          "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/airtel.webp?sfvrsn=3cedec32_1",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "axis--my-zone",
+      "issuer": "AXIS",
+      "product": "My Zone",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+      "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/myzone.webp?sfvrsn=dfa008eb_2",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Listing says lifetime-free offer valid till 31 Dec 2026 (Visa network); re-check fee after that date.",
+      "standardJoiningFee": null,
+      "standardAnnualFee": null,
+      "feeWaiverCondition": null,
+      "feeNote": "Official page shows NIL only as a limited-period offer on the Visa network and states no standard fee. The user enters their own fee.",
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "My Zone",
+          "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/myzone.webp?sfvrsn=dfa008eb_2",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "axis--neo",
+      "issuer": "AXIS",
+      "product": "Neo",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+      "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/neo.webp?sfvrsn=51d35b85_2",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Listing says lifetime-free offer valid till 31 Dec 2026; re-check fee after that date.",
+      "standardJoiningFee": "\u20b9250",
+      "standardAnnualFee": "\u20b9250 from 2nd year (nil in 1st year)",
+      "feeWaiverCondition": null,
+      "feeNote": "Listing showed NIL as an offer; the product page also mentions lifetime free for select channels. User can mark their card lifetime free.",
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Neo",
+          "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/neo.webp?sfvrsn=51d35b85_2",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "axis--privilege",
+      "issuer": "AXIS",
+      "product": "Privilege",
+      "tier": "medium",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+      "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/privilege.webp?sfvrsn=5f9521ce_5",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Listing shows lifetime-free on the Visa network until 31 Dec 2026. A separate 'Privilege Easy' listing shows \u20b91,500. Confirm which applies to the owner's card.",
+      "standardJoiningFee": null,
+      "standardAnnualFee": "\u20b91,500",
+      "feeWaiverCondition": "\u20b95,00,000 in a card anniversary year",
+      "feeNote": "Joining fee shown as nil only as a limited-period offer on the Visa network; no standard joining fee stated.",
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Privilege",
+          "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/privilege.webp?sfvrsn=5f9521ce_5",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "axis--rewards",
+      "issuer": "AXIS",
+      "product": "Rewards",
+      "tier": "medium",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.axis.bank.in/cards/credit-card/rewards-credit-card",
+      "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/rewards.webp?sfvrsn=47887c07_4",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b91,000",
+      "standardAnnualFee": "\u20b91,000",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Rewards",
+          "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/rewards.webp?sfvrsn=47887c07_4",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "axis--indigo",
+      "issuer": "AXIS",
+      "product": "IndiGo Axis Bank",
+      "tier": "medium",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-credit-card",
+      "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/indigo-credit-card-blue.webp?sfvrsn=ebed652b_1",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b9799",
+      "standardAnnualFee": "\u20b9799",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "IndiGo Axis Bank",
+          "imageUrl": "https://www.axis.bank.in/images/default-source/creditcard/webp/indigo-credit-card-blue.webp?sfvrsn=ebed652b_1",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hdfc--millennia",
+      "issuer": "HDFC",
+      "product": "Millennia",
+      "tier": "medium",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+      "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/millennia-credit-card?fmt=webp-alpha",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Detail page also shows image https://s7ap1.scene7.com/is/image/hdfcbankPWS/Millennia1?fmt=webp-alpha.",
+      "standardJoiningFee": "\u20b91,000",
+      "standardAnnualFee": "\u20b91,000",
+      "feeWaiverCondition": "\u20b91,00,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Millennia",
+          "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/millennia-credit-card?fmt=webp-alpha",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hdfc--moneyback-plus",
+      "issuer": "HDFC",
+      "product": "MoneyBack+",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hdfc.bank.in/credit-cards/moneyback-plus-credit-card",
+      "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/moneyback-plus-credit-card?fmt=webp-alpha",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Renewal fee cell was not extracted; confirm.",
+      "standardJoiningFee": "\u20b9500",
+      "standardAnnualFee": "\u20b9500",
+      "feeWaiverCondition": "\u20b950,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "MoneyBack+",
+          "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/moneyback-plus-credit-card?fmt=webp-alpha",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hdfc--freedom",
+      "issuer": "HDFC",
+      "product": "Freedom",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+      "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/freedom-credit-card?fmt=webp-alpha",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b9500",
+      "standardAnnualFee": "\u20b9500",
+      "feeWaiverCondition": "\u20b950,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Freedom",
+          "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/freedom-credit-card?fmt=webp-alpha",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hdfc--indianoil",
+      "issuer": "HDFC",
+      "product": "IndianOil HDFC Bank",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+      "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/iocl?fmt=webp-alpha",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b9500",
+      "standardAnnualFee": "\u20b9500",
+      "feeWaiverCondition": "\u20b950,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "IndianOil HDFC Bank",
+          "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/iocl?fmt=webp-alpha",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hdfc--tata-neu-plus",
+      "issuer": "HDFC",
+      "product": "Tata Neu Plus",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+      "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/tata-neu-p?fmt=webp-alpha",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b9499",
+      "standardAnnualFee": "\u20b9499",
+      "feeWaiverCondition": "\u20b91,00,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Tata Neu Plus",
+          "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/tata-neu-p?fmt=webp-alpha",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hdfc--pixel-play",
+      "issuer": "HDFC",
+      "product": "PIXEL Play",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card",
+      "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/pixel-play-b?fmt=webp-alpha",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Fee-waiver table row had no values; fee is from the listing card label.",
+      "standardJoiningFee": "\u20b9500",
+      "standardAnnualFee": "\u20b9500",
+      "feeWaiverCondition": "\u20b91,00,000 per year (joining: \u20b920,000 in first 90 days)",
+      "feeNote": "HDFC's listing currently promotes this card as lifetime free; the product page states \u20b9500 with waivers. Standard price shown; user can mark lifetime free.",
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "PIXEL Play",
+          "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/pixel-play-b?fmt=webp-alpha",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "yes--ace",
+      "issuer": "YES BANK",
+      "product": "ACE",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/ace-credit-card",
+      "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONT659CAB7F62E54F95952CC8120D7FFDC0/native/ace-card-img.png",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Listing image mapping looks shifted (ACE pointed at a file named select-card-img). Detail page banner: https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONT7341772E300B4845AF921DFD51639466/native/yb_cc_revamp_ace_desktop.jpg (banner, not card face).",
+      "standardJoiningFee": "\u20b9499",
+      "standardAnnualFee": "\u20b9499",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "ACE",
+          "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONT659CAB7F62E54F95952CC8120D7FFDC0/native/ace-card-img.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "yes--select",
+      "issuer": "YES BANK",
+      "product": "SELECT",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+      "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONT5F5A5A2D2F534C35B1FB865A29309793/native/select-card-img.png",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Listing image mapping unreliable; get card face from the detail page.",
+      "standardJoiningFee": "\u20b9599",
+      "standardAnnualFee": "\u20b9599",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "SELECT",
+          "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONT5F5A5A2D2F534C35B1FB865A29309793/native/select-card-img.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "yes--elite-plus",
+      "issuer": "YES BANK",
+      "product": "Elite+",
+      "tier": "medium",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/elite-plus-credit-card",
+      "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONTB18B5A7F8E564F2BB978EFA798B6BBD0/native/elite-card-img.png",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Listing image mapping unreliable; get card face from the detail page.",
+      "standardJoiningFee": "\u20b9999",
+      "standardAnnualFee": "\u20b9999",
+      "feeWaiverCondition": "\u20b92,00,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Elite+",
+          "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONTB18B5A7F8E564F2BB978EFA798B6BBD0/native/elite-card-img.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "yes--pop-club",
+      "issuer": "YES BANK",
+      "product": "POP-CLUB",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/pop-club-credit-card",
+      "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONTD9B3F02021314F189FE294CDF4734FD4/native/pop-club-cc-icon-image.png",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Listing image mapping unreliable; get card face from the detail page. Two selectable variants: standard and Neon.",
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b9399",
+      "feeWaiverCondition": "\u20b91,50,000 per year",
+      "feeNote": "Page advertises lifetime free as a limited-time offer. Standard annual fee shown; user can mark lifetime free.",
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "POP-CLUB",
+          "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONTD9B3F02021314F189FE294CDF4734FD4/native/pop-club-cc-icon-image.png",
+          "rulesStatus": "draft_normalized"
+        },
+        {
+          "variantId": "neon",
+          "label": "POP-CLUB Neon",
+          "imageUrl": null,
+          "imageStatus": "not_found_on_official_pages",
+          "rulesStatus": "not_found_on_official_pages",
+          "note": "Requested as a selectable variant. No Neon design, fee or benefit appears on YES BANK's official pages checked on 2026-11-29. The app lets the user choose it, shows the standard POP-CLUB rules with a notice, and waits for official Neon terms."
+        }
+      ]
+    },
+    {
+      "catalogId": "yes--paisasave",
+      "issuer": "YES BANK",
+      "product": "Paisabazaar PaisaSave",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-credit-card",
+      "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONTFDADB7F1E7374BEA83C8796C8CB29F5A/native/cc-card-paisabazar-paisasave-icon.png",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Listing image mapping unreliable; get card face from the detail page.",
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b9499",
+      "feeWaiverCondition": "\u20b91,20,000 in card anniversary year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Paisabazaar PaisaSave",
+          "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONTFDADB7F1E7374BEA83C8796C8CB29F5A/native/cc-card-paisabazar-paisasave-icon.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "yes--klick",
+      "issuer": "YES BANK",
+      "product": "Klick",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/klick-credit-card",
+      "imageUrl": "/card-images/yes-kiwi-klick.png",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Virtual-only card per listing. Image mapping unreliable.",
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": "Virtual-only card.",
+      "lifetimeFreePermanent": true,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Klick",
+          "imageUrl": "https://www.yes.bank.in/sites/web/content/management/api/v1.1/assets/CONT3912C7722C5A44A8852DE6D01D4F23A8/native/rupay-credit-card.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hsbc--visa-platinum",
+      "issuer": "HSBC",
+      "product": "Visa Platinum",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hsbc.bank.in/credit-cards/products/visa-platinum/",
+      "imageUrl": "https://www.hsbc.bank.in/content/dam/hsbc/in/images/credit-card/16-9/18405-platinum-revamp-1600x900.jpg",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Detail URL not captured.",
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": true,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Visa Platinum",
+          "imageUrl": "https://www.hsbc.bank.in/content/dam/hsbc/in/images/credit-card/16-9/18405-platinum-revamp-1600x900.jpg",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hsbc--rupay-platinum",
+      "issuer": "HSBC",
+      "product": "RuPay Platinum",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hsbc.bank.in/credit-cards/products/rupay-platinum-credit-card/",
+      "imageUrl": "https://www.hsbc.bank.in/content/dam/hsbc/in/images/credit-card/16-9/17252-hsbc-rupay-platinum-credit-card-ver-grey-bg-1600x900.jpg",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Joining fee and detail URL not captured.",
+      "standardJoiningFee": null,
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": "Product page states no annual fee; joining fee not stated.",
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "RuPay Platinum",
+          "imageUrl": "https://www.hsbc.bank.in/content/dam/hsbc/in/images/credit-card/16-9/17252-hsbc-rupay-platinum-credit-card-ver-grey-bg-1600x900.jpg",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hsbc--rupay-cashback",
+      "issuer": "HSBC",
+      "product": "RuPay Cashback",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hsbc.bank.in/credit-cards/products/rupay-cashback-credit-card/",
+      "imageUrl": "https://www.hsbc.bank.in/content/dam/hsbc/in/images/16-9/17279-rupay-cashback-grey-1600x900.jpg",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Fees and detail URL not captured.",
+      "standardJoiningFee": "\u20b9499",
+      "standardAnnualFee": "\u20b9499",
+      "feeWaiverCondition": "\u20b92,00,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "RuPay Cashback",
+          "imageUrl": "https://www.hsbc.bank.in/content/dam/hsbc/in/images/16-9/17279-rupay-cashback-grey-1600x900.jpg",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hsbc--live-plus",
+      "issuer": "HSBC",
+      "product": "Live+",
+      "tier": "medium",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+      "imageUrl": "/card-images/hsbc-live-plus.png",
+      "imageStatus": "detail_page_image",
+      "rulesStatus": "draft_normalized",
+      "notes": "Compare page image: https://www.hsbc.bank.in/content/dam/hsbc/in/images/16-9/21387-hsbc-live-plus-visa-infinite-vertical-card-1600x900.jpg",
+      "standardJoiningFee": "\u20b9999",
+      "standardAnnualFee": "\u20b9999",
+      "feeWaiverCondition": "\u20b92,00,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Live+",
+          "imageUrl": "https://www.hsbc.bank.in/content/dam/hsbc/in/images/16-9/21398-live-plus-visa-infinite-2000X1125.jpg",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "idfc--first-classic",
+      "issuer": "IDFC FIRST",
+      "product": "FIRST Classic",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.idfcfirst.bank.in/credit-card/classic",
+      "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/first-classic.png",
+      "imageStatus": "nav_card_thumbnail",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": true,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "FIRST Classic",
+          "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/first-classic.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "idfc--first-millennia",
+      "issuer": "IDFC FIRST",
+      "product": "FIRST Millennia",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.idfcfirst.bank.in/credit-card/millennia",
+      "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/first-millenia-cc.png",
+      "imageStatus": "nav_card_thumbnail",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": true,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "FIRST Millennia",
+          "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/first-millenia-cc.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "idfc--first-select",
+      "issuer": "IDFC FIRST",
+      "product": "FIRST Select",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.idfcfirst.bank.in/credit-card/select",
+      "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/first-cc-rewamp/first-select/3-m-01.webp",
+      "imageStatus": "nav_card_thumbnail",
+      "rulesStatus": "draft_normalized",
+      "notes": "Fee taken from the site's 'Lifetime Free Credit Cards' menu; confirm on the card page.",
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": true,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "FIRST Select",
+          "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/select.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "idfc--first-wealth",
+      "issuer": "IDFC FIRST",
+      "product": "FIRST Wealth",
+      "tier": "medium",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.idfcfirst.bank.in/credit-card/wealth",
+      "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/wealth.png",
+      "imageStatus": "nav_card_thumbnail",
+      "rulesStatus": "draft_normalized",
+      "notes": "Fee taken from the site's 'Lifetime Free Credit Cards' menu; confirm on the card page.",
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": true,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "FIRST Wealth",
+          "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/wealth.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "idfc--first-wow",
+      "issuer": "IDFC FIRST",
+      "product": "FIRST WOW! (FD-backed)",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.idfcfirst.bank.in/credit-card/wow",
+      "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/wow.png",
+      "imageStatus": "nav_card_thumbnail",
+      "rulesStatus": "draft_normalized",
+      "notes": null,
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": "Page also mentions a \u20b91.5 lakh waiver condition; confirm no fee applies.",
+      "lifetimeFreePermanent": true,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "FIRST WOW! (FD-backed)",
+          "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/CC/wow.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "idfc--quantum-plus",
+      "issuer": "IDFC FIRST",
+      "product": "Quantum+",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.idfcfirst.bank.in/credit-card/quantum-plus-credit-card",
+      "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/Nav-asset.png",
+      "imageStatus": "nav_card_thumbnail",
+      "rulesStatus": "draft_normalized",
+      "notes": "Newly launched per official nav; image is a generic nav asset.",
+      "standardJoiningFee": "\u20b90",
+      "standardAnnualFee": "\u20b90",
+      "feeWaiverCondition": null,
+      "feeNote": null,
+      "lifetimeFreePermanent": true,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Quantum+",
+          "imageUrl": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/images/header-revamp/Nav-asset.png",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hdfc--swiggy-orange",
+      "issuer": "HDFC",
+      "product": "Swiggy HDFC Bank (Orange / Ornge)",
+      "tier": "low",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
+      "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia?fmt=webp-alpha",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Two Swiggy variants exist on HDFC's site (10% 'Swiggy HDFC Bank' and 5% 'Swiggy Ornge'); fee table waiver \u20b91,50,000 belongs to 'Swiggy Ornge', product page says \u20b92,00,000. Image is a page banner, not the card face. Terms PDF for Ornge: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-ornge-hdfc-bank-credit-card/pdf/swiggy-orange.pdf",
+      "standardJoiningFee": "\u20b9500",
+      "standardAnnualFee": "\u20b9500",
+      "feeWaiverCondition": "\u20b91,50,000 per year",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Swiggy HDFC Bank (Orange / Ornge)",
+          "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia?fmt=webp-alpha",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    },
+    {
+      "catalogId": "hdfc--swiggy-black",
+      "issuer": "HDFC",
+      "product": "Swiggy HDFC Bank BLCK (Black)",
+      "tier": "medium",
+      "feeSource": "official page(s) scraped 2026-11-29; promotional or limited-period prices are not stored as standard",
+      "detailUrl": "https://www.hdfc.bank.in/credit-cards/swiggy-blck-hdfc-bank-credit-card",
+      "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia-swiggy-blck-cc?fmt=webp-alpha",
+      "imageStatus": "listing_card_face",
+      "rulesStatus": "draft_normalized",
+      "notes": "Two Swiggy variants exist on HDFC's site (10% 'Swiggy HDFC Bank' and 5% 'Swiggy Ornge'); fee table waiver \u20b91,50,000 belongs to 'Swiggy Ornge', product page says \u20b92,00,000. Image is a page banner, not the card face. Terms PDF for Ornge: https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-ornge-hdfc-bank-credit-card/pdf/swiggy-orange.pdf",
+      "standardJoiningFee": "\u20b91,000",
+      "standardAnnualFee": "\u20b91,000",
+      "feeWaiverCondition": "\u20b92,00,000 per year (joining: \u20b975,000 in first 90 days)",
+      "feeNote": null,
+      "lifetimeFreePermanent": false,
+      "feeEditableByUser": true,
+      "variants": [
+        {
+          "variantId": "standard",
+          "label": "Swiggy HDFC Bank BLCK (Black)",
+          "imageUrl": "https://s7ap1.scene7.com/is/image/hdfcbankPWS/facia-swiggy-blck-cc?fmt=webp-alpha",
+          "rulesStatus": "draft_normalized"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 2,
+  "feePolicy": "Only standard (permanent) joining/annual fees are stored. Limited-period or lifetime-free offers go in feeNote. Every fee is user-editable and a user can mark their card lifetime free (feeOverride on the user's card)."
+}

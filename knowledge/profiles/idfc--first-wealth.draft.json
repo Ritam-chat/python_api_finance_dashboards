@@ -1,0 +1,108 @@
+{
+  "profileId": "idfc--first-wealth--v1-draft",
+  "catalogId": "idfc--first-wealth",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.idfcfirst.bank.in/credit-card/wealth",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "₹0.25"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "UPI spends",
+      "priority": 10,
+      "rateText": "3X reward points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 3.0
+      },
+      "cap": {
+        "amount": 20000.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹20,000",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "EMI, cash withdrawal, fuel, fees and charges"
+    },
+    {
+      "id": "r2",
+      "label": "Dining, travel and international transactions",
+      "priority": 20,
+      "rateText": "10X reward points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 200.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹200",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "EMI, cash withdrawal, fuel, fees and charges"
+    },
+    {
+      "id": "r3",
+      "label": "Utilities, insurance, railway and FASTag",
+      "priority": 30,
+      "rateText": "1 reward point",
+      "earn": {
+        "kind": "text",
+        "value": null
+      },
+      "cap": {
+        "amount": 1.0,
+        "unit": "UNKNOWN",
+        "period": "MONTH",
+        "capText": "1",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "EMI, cash withdrawal, fuel, fees and charges"
+    },
+    {
+      "ruleId": "r2",
+      "text": "EMI, cash withdrawal, fuel, fees and charges"
+    }
+  ],
+  "milestones": [
+    {
+      "period": "30 days after activation",
+      "spendText": "₹5,000",
+      "rewardText": "₹500 gift voucher"
+    },
+    {
+      "period": "within 30 days",
+      "spendText": "first EMI transaction",
+      "rewardText": "up to ₹1,000 cashback"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": "1 domestic and 1 international visit per quarter",
+  "fuelSurchargeText": "1% (no range or cap stated)",
+  "forexText": "0%",
+  "welcomeBenefitsText": "As milestones above",
+  "network": "Visa Infinite",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Caps look garbled: '₹200 monthly' on the 10X row and '1 monthly' on the 1X row are not credible as written. Re-read the page and MITC before using any cap.",
+    "Lounge spend condition not stated for this card (sibling cards require ₹20,000 monthly spend).",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "profileId": "hdfc--pixel-play--v1-draft",
+  "catalogId": "hdfc--pixel-play",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hdfc.bank.in/credit-cards/pixel-play-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Dining and entertainment, travel, grocery, electronics, fashion (user picks 2 per the page summary)",
+      "priority": 10,
+      "rateText": "5% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "E-commerce (Amazon, Flipkart, PayZapp)",
+      "priority": 20,
+      "rateText": "3% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 3.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "UPI spends (PIXEL RuPay card only)",
+      "priority": 30,
+      "rateText": "1% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r4",
+      "label": "Other spends",
+      "priority": 40,
+      "rateText": "1% unlimited cashback (page summary)",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [
+    {
+      "period": "first 90 days",
+      "spendText": "₹20,000",
+      "rewardText": "joining fee waiver"
+    },
+    {
+      "period": "1 year",
+      "spendText": "₹1,00,000",
+      "rewardText": "renewal fee waiver"
+    }
+  ],
+  "feeWaiverText": "Spend ₹20,000 in first 90 days for joining fee waiver; ₹1,00,000 in a year for renewal fee waiver",
+  "loungeText": null,
+  "fuelSurchargeText": "1% for ₹400 to ₹5,000, max ₹250 per statement cycle",
+  "forexText": "3.5%",
+  "welcomeBenefitsText": "Page also says lifetime free",
+  "network": "Visa/RuPay",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Fee conflict: the HDFC listing showed lifetime free; this page shows ₹500 with spend-based waivers. Confirm which applies.",
+    "The page summary says 5% applies to any 2 merchants/categories the cardholder chooses; the extraction lists five categories at 5%. Which categories each user selected must come from the user.",
+    "Caps are not stated; the extraction repeated the rate in the cap field (ignored).",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

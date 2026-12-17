@@ -1,0 +1,86 @@
+{
+  "profileId": "idfc--first-classic--v1-draft",
+  "catalogId": "idfc--first-classic",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.idfcfirst.bank.in/credit-card/classic",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "1 reward point = ₹0.25"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Dining, travel, international purchases",
+      "priority": 10,
+      "rateText": "10X reward points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 10.0
+      },
+      "cap": null,
+      "exclusionsText": "fuel, EMI, cash withdrawals, rental and property management, government services, education, wallet load, utility bills, insurance premiums, railway, FASTag"
+    },
+    {
+      "id": "r2",
+      "label": "Eligible spends",
+      "priority": 20,
+      "rateText": "3X reward points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 3.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "Utility payments",
+      "priority": 30,
+      "rateText": "1X reward points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "fuel, EMI, cash withdrawals, rental and property management, government services, education, wallet load, utility bills, insurance premiums, railway, FASTag"
+    }
+  ],
+  "milestones": [
+    {
+      "period": "30 days",
+      "spendText": "₹5,000",
+      "rewardText": "₹500 gift voucher"
+    },
+    {
+      "period": "30 days",
+      "spendText": "first EMI transaction",
+      "rewardText": "up to ₹1,000 cashback"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": "Railway lounge up to 4 per quarter; spend ₹20,000 in the current calendar month to use it in the following month",
+  "fuelSurchargeText": "1% for ₹200 to ₹5,000 transactions, capped at ₹200 per billing cycle",
+  "forexText": "Zero",
+  "welcomeBenefitsText": "As milestones above",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "No cap or monthly spend limit stated for accelerated points. A sibling IDFC page (FIRST Select) states a ₹20,000 per month limit on 10X and 3X, so check this card's MITC for a similar condition.",
+    "Base unit for 'X' points per rupee not stated.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

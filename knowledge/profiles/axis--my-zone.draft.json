@@ -1,0 +1,135 @@
+{
+  "profileId": "axis--my-zone--v1-draft",
+  "catalogId": "axis--my-zone",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-my-zone-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "4 EDGE reward points per ₹200 spent"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Cleartrip hotel bookings",
+      "priority": 10,
+      "rateText": "Flat 18% discount",
+      "earn": {
+        "kind": "percent",
+        "value": 18.0
+      },
+      "cap": {
+        "amount": 4000.0,
+        "unit": "UNKNOWN",
+        "period": "MONTH",
+        "capText": "4,000",
+        "capPeriodText": "per use per month"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Cleartrip flight bookings",
+      "priority": 20,
+      "rateText": "Flat 7% discount",
+      "earn": {
+        "kind": "percent",
+        "value": 7.0
+      },
+      "cap": {
+        "amount": 2000.0,
+        "unit": "UNKNOWN",
+        "period": "MONTH",
+        "capText": "2,000",
+        "capPeriodText": "per use per month"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "Movie tickets at District",
+      "priority": 30,
+      "rateText": "100% discount on second ticket",
+      "earn": {
+        "kind": "percent",
+        "value": 100.0
+      },
+      "cap": {
+        "amount": 200.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹200",
+        "capPeriodText": "per month"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r4",
+      "label": "Swiggy",
+      "priority": 40,
+      "rateText": "Flat ₹120 off",
+      "earn": {
+        "kind": "text",
+        "value": null
+      },
+      "cap": {
+        "amount": 120.0,
+        "unit": "inr_unverified",
+        "period": "UNKNOWN",
+        "capText": "₹120",
+        "capPeriodText": "per order"
+      },
+      "exclusionsText": "Haldiram's restaurants"
+    },
+    {
+      "id": "r5",
+      "label": "Fuel",
+      "priority": 50,
+      "rateText": "1% surcharge waiver",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": {
+        "amount": 400.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹400",
+        "capPeriodText": "per month"
+      },
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r4",
+      "text": "Haldiram's restaurants"
+    }
+  ],
+  "milestones": [
+    {
+      "period": "Annual",
+      "spendText": "₹1.5 lakh",
+      "rewardText": "1,000 EDGE reward points"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": "1 per calendar quarter, unlocked by ₹50,000 spend in the previous 3 months",
+  "fuelSurchargeText": "1% for ₹400 to ₹4,000 transactions, max ₹400 per month",
+  "forexText": "3.50%",
+  "welcomeBenefitsText": "Sony LIV Premium annual subscription (valued ₹1,499) on first purchase within 30 days",
+  "network": "Visa",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Most benefits are fixed discounts at partner merchants, not earn rates; they fit the entitlements/offers model, not the earn-rate engine.",
+    "Fee shown as a limited period offer on the Visa network; check the standard fee.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

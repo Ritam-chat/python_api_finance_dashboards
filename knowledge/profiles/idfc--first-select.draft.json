@@ -1,0 +1,100 @@
+{
+  "profileId": "idfc--first-select--v1-draft",
+  "catalogId": "idfc--first-select",
+  "status": "approved",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.idfcfirst.bank.in/credit-card/select",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "unit": "points",
+    "pointValueInr": 0.25,
+    "pointValueText": "1 reward point = ₹0.25"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Dining, travel, international purchases",
+      "priority": 10,
+      "rateText": "10X reward points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 20000.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹20,000 per month",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "fuel, EMI, cash withdrawals"
+    },
+    {
+      "id": "r2",
+      "label": "Eligible spends",
+      "priority": 20,
+      "rateText": "3X reward points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 3.0
+      },
+      "cap": {
+        "amount": 20000.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹20,000 per month",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "Utility bills, insurance premiums, railway, FASTag",
+      "priority": 30,
+      "rateText": "1X reward points",
+      "earn": {
+        "kind": "multiplier",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "fuel, EMI, cash withdrawals"
+    }
+  ],
+  "milestones": [
+    {
+      "period": "30 days",
+      "spendText": "₹5,000",
+      "rewardText": "₹500 gift voucher"
+    },
+    {
+      "period": "30 days",
+      "spendText": "first EMI transaction",
+      "rewardText": "up to ₹1,000 cashback"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": "1 complimentary domestic airport visit per quarter with ₹20,000 spend in the current month",
+  "fuelSurchargeText": "1% on fuel spends (no range or cap stated)",
+  "forexText": "0%",
+  "welcomeBenefitsText": null,
+  "network": "Visa",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "The ₹20,000 monthly cap's unit is unclear (spend that earns accelerated points vs points).",
+    "Lifetime-free status comes from the page title and meta; confirm in the MITC.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "profileId": "axis--privilege--v1-draft",
+  "catalogId": "axis--privilege",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.axis.bank.in/cards/credit-card/privilege-credit-card-with-unlimited-benefits",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "₹0.20 per point"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "General transactions",
+      "priority": 10,
+      "rateText": "10 EDGE points per ₹200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 10.0,
+        "per": 200.0,
+        "unitText": "EDGE points"
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Fuel",
+      "priority": 20,
+      "rateText": "1 point per ₹200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 1.0,
+        "per": 200.0,
+        "unitText": "point"
+      },
+      "cap": {
+        "amount": 400.0,
+        "unit": "inr_unverified",
+        "period": "CYCLE",
+        "capText": "₹400",
+        "capPeriodText": "per statement cycle"
+      },
+      "exclusionsText": "insurance, rent, education, utilities, government, wallet, gold and jewellery, gift cards, bridge/road fees and tolls"
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r2",
+      "text": "insurance, rent, education, utilities, government, wallet, gold and jewellery, gift cards, bridge/road fees and tolls"
+    }
+  ],
+  "milestones": [
+    {
+      "period": "card anniversary year",
+      "spendText": "₹2.5 lakh",
+      "rewardText": "10,000 EDGE points (₹2,000)"
+    }
+  ],
+  "feeWaiverText": "Annual fee waived on ₹5 lakh spend in a card anniversary year",
+  "loungeText": "2 per calendar quarter with ₹50,000 spend in previous 3 months",
+  "fuelSurchargeText": "₹400 to ₹4,000 transactions refunded",
+  "forexText": "3.50%",
+  "welcomeBenefitsText": "12,500 EDGE points (₹2,500) on first transaction within 30 days",
+  "network": "Visa",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Fee conflict: the listing showed ₹0 under a Visa-network offer; this page shows annual fee ₹1,500. Confirm which applies.",
+    "Fuel 'cap' ₹400 per cycle is attached to the fuel earn row; may actually be the surcharge waiver cap. Check MITC.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

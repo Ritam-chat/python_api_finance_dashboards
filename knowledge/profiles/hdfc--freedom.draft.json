@@ -1,0 +1,60 @@
+{
+  "profileId": "hdfc--freedom--v1-draft",
+  "catalogId": "hdfc--freedom",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "₹0.15"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Select merchants (page headline lists dining, movies, groceries, railways, taxis; 10X on PayZapp)",
+      "priority": 10,
+      "rateText": "10X CashPoints on select merchants",
+      "earn": {
+        "kind": "multiplier",
+        "value": 10.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "General spending",
+      "priority": 20,
+      "rateText": "1 reward point per ₹200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 1.0,
+        "per": 200.0,
+        "unitText": "reward point"
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [],
+  "feeWaiverText": "Renewal fee waived on ₹50,000 or more spend in an annual year",
+  "loungeText": null,
+  "fuelSurchargeText": "1% for ₹400 to ₹5,000 transactions, max ₹250 per statement cycle",
+  "forexText": null,
+  "welcomeBenefitsText": "500 reward points on payment of joining fee",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "The page headline says 5X on dining, movies, groceries, railways and taxis and 10X on PayZapp, but the extraction captured only '10X on select merchants'. Re-read the page and MITC.",
+    "Reward point value ₹0.15 per point; confirm.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

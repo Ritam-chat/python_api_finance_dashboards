@@ -1,0 +1,141 @@
+{
+  "profileId": "idfc--first-millennia--v1-draft",
+  "catalogId": "idfc--first-millennia",
+  "status": "draft",
+  "version": 1,
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review yet"
+  },
+  "reward": {
+    "unit": "points",
+    "pointValueInr": 0.25
+  },
+  "earnRules": [
+    {
+      "id": "x10",
+      "label": "Dining, travel, international spends",
+      "priority": 10,
+      "match": {
+        "categories": [
+          "Food & Dining",
+          "Travel",
+          "International"
+        ]
+      },
+      "earn": {
+        "kind": "multiplier",
+        "value": 10
+      },
+      "cap": null,
+      "note": "10X reward points; base unit per rupee not captured."
+    },
+    {
+      "id": "x3",
+      "label": "All other spends",
+      "priority": 999,
+      "match": {
+        "categories": []
+      },
+      "earn": {
+        "kind": "multiplier",
+        "value": 3
+      },
+      "cap": null,
+      "note": null
+    },
+    {
+      "id": "x1",
+      "label": "Utilities, insurance, railway, FASTag recharges",
+      "priority": 20,
+      "match": {
+        "categories": [
+          "Bills",
+          "Insurance",
+          "Railway",
+          "FASTag"
+        ]
+      },
+      "earn": {
+        "kind": "multiplier",
+        "value": 1
+      },
+      "cap": null,
+      "note": null
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "x-cash",
+      "label": "Excluded from earn",
+      "match": {
+        "categories": [
+          "Cash withdrawal",
+          "Fees and charges",
+          "EMI-converted spends"
+        ]
+      },
+      "appliesTo": [
+        "earn"
+      ]
+    },
+    {
+      "id": "x-fuel",
+      "label": "Fuel excluded from 10X",
+      "match": {
+        "categories": [
+          "Fuel"
+        ]
+      },
+      "appliesTo": [
+        "earn"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "id": "m-5k",
+      "label": "Spend ₹5,000 within 30 days of activation",
+      "metric": "total_spend",
+      "period": "FIRST_30_DAYS",
+      "tiers": [
+        {
+          "threshold": 5000,
+          "reward": "₹500 gift voucher"
+        }
+      ]
+    }
+  ],
+  "feeWaiver": {
+    "annualFee": 0,
+    "waiverSpend": null,
+    "period": null
+  },
+  "entitlements": [
+    {
+      "id": "lounge-rail",
+      "label": "Railway lounge visits",
+      "count": 4,
+      "period": "QUARTER",
+      "tracking": "manual",
+      "condition": "₹20,000 spends in the previous calendar month"
+    }
+  ],
+  "fuelSurcharge": {
+    "percent": 1,
+    "txnMin": null,
+    "txnMax": null,
+    "cap": null
+  },
+  "forexMarkup": "Zero forex",
+  "welcomeBenefits": "Up to ₹1,500 on card activation; up to ₹1,000 cashback on first EMI within 30 days",
+  "network": null,
+  "reviewFlags": [
+    "Multiplier base (points per ₹ spent) is not stated in the extraction; do not compute rupee value until the MITC gives it.",
+    "Reward point value ₹0.25 comes from the page extraction; confirm.",
+    "Monthly or per-statement conditions on accelerated points are not captured; check the MITC.",
+    "The FIRST Select page states a ₹20,000 per month limit on 10X and 3X points; the Millennia extraction shows none. Check this card's MITC for a similar condition."
+  ]
+}

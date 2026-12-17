@@ -1,0 +1,94 @@
+{
+  "profileId": "axis--flipkart--v1-draft",
+  "catalogId": "axis--flipkart",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Myntra spends",
+      "priority": 10,
+      "rateText": "7.5%",
+      "earn": {
+        "kind": "percent",
+        "value": 7.5
+      },
+      "cap": {
+        "amount": 4000.0,
+        "unit": "UNKNOWN",
+        "period": "CYCLE",
+        "capText": "4000",
+        "capPeriodText": "statement quarter"
+      },
+      "exclusionsText": "None"
+    },
+    {
+      "id": "r2",
+      "label": "Flipkart and Cleartrip spends",
+      "priority": 20,
+      "rateText": "5%",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 4000.0,
+        "unit": "UNKNOWN",
+        "period": "CYCLE",
+        "capText": "4000",
+        "capPeriodText": "statement quarter per merchant"
+      },
+      "exclusionsText": "None"
+    },
+    {
+      "id": "r3",
+      "label": "Preferred Merchants",
+      "priority": 30,
+      "rateText": "4%",
+      "earn": {
+        "kind": "percent",
+        "value": 4.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r4",
+      "label": "Other eligible categories",
+      "priority": 40,
+      "rateText": "1%",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [],
+  "feeWaiverText": "Annual fee waived off on annual spends greater than ₹3,50,000",
+  "loungeText": null,
+  "fuelSurchargeText": "1% for transactions between ₹400 and ₹4000, maximum ₹400 per statement cycle",
+  "forexText": "3.5%",
+  "welcomeBenefitsText": "₹350 activation benefits and ₹250 Flipkart voucher on first transaction within 30 days",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Cap unit for Myntra and Flipkart rows is unclear (rupees of cashback vs spend); cap period is a 'statement quarter'.",
+    "Preferred merchant list not captured.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

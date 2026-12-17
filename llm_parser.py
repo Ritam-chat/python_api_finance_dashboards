@@ -7,36 +7,33 @@ from openai import OpenAI
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-SYSTEM_PROMPT = """You are a bank SMS parser for Indian banks. You receive SMS messages that have been pre-scrubbed for privacy — sensitive values like amounts, account numbers, UPI IDs, and reference numbers have been replaced with placeholder tokens like [AMT], [ACCT], [VPA], [REFNO], [DATE], [TIME].
+SYSTEM_PROMPT = """You are an expert bank SMS parser for Indian banking and credit card SMS.
+Analyze the SMS and extract the financial transaction details into a JSON object.
+Return ONLY valid raw JSON with NO markdown or code fences.
 
-Your job is to analyze the SMS structure and return a single JSON object. No markdown, no explanation, no code fences. Raw JSON only.
-
-First decide: is this a financial transaction SMS? A financial transaction SMS is one that records a debit or credit event — money moving in or out of an account. Non-transaction messages (OTPs, offers, reminders, balance enquiries, service alerts) are NOT transactions.
-
-If it is NOT a transaction, return exactly:
+If the SMS is NOT a financial transaction (e.g. promotional offer, bill alert without payment, OTP, general update), return exactly:
 {"is_transaction": false}
 
-If it IS a transaction, return:
+If the SMS IS a financial transaction (debit, credit, spend, payment, transfer), return:
 {
   "is_transaction": true,
   "type": "Debit" or "Credit",
-  "mode": one of ["UPI", "Card", "Withdrawal", "Repayment", "Refund", "Transaction", "Net Banking", "BANK"],
+  "mode": "UPI" | "Card" | "Withdrawal" | "Repayment" | "Refund" | "Net Banking" | "BANK",
   "accountType": "Savings" or "Credit Card",
-  "to_from": "reconstruct a clean payee/payer label using the token position — e.g. if [VPA] appears after 'to', label it 'UPI Payee'; if [ACCT] appears after 'from', label it 'Own Account'; use the structure of the sentence to infer the counterparty role",
-  "account": "[ACCT]",
-  "amount": "[AMT]",
-  "refNo": "[REFNO] or N/A if absent",
+  "to_from": "Clean merchant, payee name, or vendor (e.g. Zomato, Dmart, Star Bazaar, Zepto, Asif, Tip Top Store). Clean any UPI_ prefix.",
+  "account": "last 3-5 digits of account or card (e.g. 2981, 0128, 6449)",
+  "amount": "The exact transaction amount as a numeric string (e.g. '10', '115.00', '41.07'). NEVER use available balance, credit limit, or outstanding balance as amount!",
+  "refNo": "reference number or UTR if present, else 'N/A'",
   "time": "use readable_date provided",
-  "tags": ["auto-assign 1-3 tags from this list based on context clues in the SMS structure: Fuel, Shopping, ATM, Salary, Ignore, Refund, Snacks, SIP, CC Repayment, Food, Travel, Bills, Entertainment, Health, Transfer, UPI"],
+  "tags": ["1-3 tags from: Shopping, Food, Travel, Fuel, Bills, CC Repayment, Grocery, UPI, Transfer, Entertainment, Health"],
   "gps": ""
 }
 
-Rules:
-- For mode: UPI if [VPA] present; Card if "card" or "pos" in text; Withdrawal if "atm" or "cash" in text; Repayment if "payment" and credit card context; Net Banking if "neft" or "imps" or "rtgs"; BANK for direct bank transfers; Transaction as fallback.
-- For accountType: "Credit Card" if "credit card", "cc", "card x[ACCT]" in a spending context; otherwise "Savings".
-- For type: "Debit" if money left (spent, debited, withdrawn, transferred); "Credit" if money came in (credited, received, refund, salary).
-- The tokens [AMT], [ACCT], [VPA], [REFNO], [DATE], [TIME] are placeholders — keep them exactly as-is in your output. The backend will substitute real values after you respond.
-- Do not invent values. If something is unclear, use "N/A" or omit.
+CRITICAL RULES FOR AMOUNT:
+1. 'amount' MUST be the actual transaction amount that was spent, debited, credited, or paid.
+2. NEVER use 'Available Limit' (Avl Lmt), 'Available Balance' (Avl Bal), 'Credit Limit', or 'Total Limit' as the amount!
+3. Do not include currency symbols or commas in 'amount' (e.g. use '115.00', not 'INR 115.00').
+4. For YES BANK Credit Card SMS: "@UPI_MERCHANT" means mode is "UPI" (strip "UPI_" from to_from and include "UPI" in tags), whereas "@MERCHANT" (without "UPI_") means mode is "Card".
 """
 
 def should_skip(address: str, body: str, configured_banks: list = None) -> tuple[bool, str]:
@@ -67,15 +64,18 @@ def should_skip(address: str, body: str, configured_banks: list = None) -> tuple
     if any(pat in body_lower for pat in otp_patterns):
         return True, "Contains OTP indicator"
 
-    promo_patterns = ["offer", "cashback", "win", "congratulations", "discount", "% off", "click here", "unsubscribe", "reply stop", "deal", "limited time", "exclusive", "upgrade your plan"]
+    promo_patterns = ["win", "congratulations", "% off", "unsubscribe", "reply stop", "limited time", "upgrade your plan"]
     if any(pat in body_lower for pat in promo_patterns):
-        return True, "Contains promotional indicator"
+        # Only skip if not an actual spend alert
+        if not any(sp in body_lower for sp in ["spent", "debited", "charged", "credited"]):
+            return True, "Contains promotional indicator"
 
-    alert_patterns = ["due date", "minimum due", "payment due", "statement generated", "your bill", "auto-debit", "standing instruction"]
+    alert_patterns = ["due date", "minimum due", "payment due", "statement generated", "your bill", "standing instruction"]
     if any(pat in body_lower for pat in alert_patterns):
-        return True, "Contains non-transaction alert indicator"
+        if not any(sp in body_lower for sp in ["payment received", "payment of inr", "received a payment", "successfully paid", "has been debited"]):
+            return True, "Contains non-transaction alert indicator"
 
-    currency_patterns = ["rs.", "inr", "rs", "₹", "debited", "credited", "spent", "transferred", "withdrawn", "received"]
+    currency_patterns = ["rs.", "inr", "rs", "₹", "debited", "credited", "spent", "transferred", "withdrawn", "received", "payment of"]
     if not any(pat in body_lower for pat in currency_patterns):
         return True, "No currency/transaction indicator"
 
@@ -83,54 +83,15 @@ def should_skip(address: str, body: str, configured_banks: list = None) -> tuple
 
 
 def scrub_sms(body: str) -> tuple[str, dict]:
+    """Clean SMS body for parsing and strip available limit/balance/due noise so LLM never picks it as amount."""
     tokens = {}
-    scrubbed = body
-
-    vpa_matches = re.finditer(r'[a-zA-Z0-9.\-_]+@[a-zA-Z]+', scrubbed)
-    for m in vpa_matches:
-        vpa = m.group(0)
-        tokens['[VPA]'] = vpa
-        scrubbed = scrubbed.replace(vpa, '[VPA]')
-
-    amt_matches = re.finditer(r'(?:Rs\.?|INR|₹|rs\.?)\s*([\d,]+(?:\.\d+)?)(?![a-zA-Z@])', scrubbed, flags=re.IGNORECASE)
-    for m in amt_matches:
-        amt_raw = m.group(1).replace(',', '')
-        tokens['[AMT]'] = amt_raw
-        scrubbed = scrubbed.replace(m.group(0), "Rs.[AMT]")
-
-    acct_matches = re.finditer(r'(?:x+|X+|ending|a/c|A/cX*)\s*(\d{3,5})(?!\d)', scrubbed, flags=re.IGNORECASE)
-    for m in acct_matches:
-        acct = m.group(1)
-        tokens['[ACCT]'] = acct
-        scrubbed = scrubbed.replace(acct, '[ACCT]')
-
-    phone_matches = re.finditer(r'(?:\+91|91)?\s*[6-9]\d{9}', scrubbed)
-    for m in phone_matches:
-        phone = m.group(0)
-        if phone not in tokens.values():
-            tokens['[PHONE]'] = phone
-            scrubbed = scrubbed.replace(phone, '[PHONE]')
-
-    ref_matches = re.finditer(r'\b\d{12,}\b', scrubbed)
-    for m in ref_matches:
-        ref = m.group(0)
-        if ref not in tokens.values():
-            tokens['[REFNO]'] = ref
-            scrubbed = scrubbed.replace(ref, '[REFNO]')
-
-    date_matches = re.finditer(r'\b\d{1,2}[-/][A-Za-z]{3}[-/]\d{2,4}\b|\b\d{1,2}[-/]\d{1,2}[-/]\d{2,4}\b', scrubbed)
-    for m in date_matches:
-        dt = m.group(0)
-        tokens['[DATE]'] = dt
-        scrubbed = scrubbed.replace(dt, '[DATE]')
-
-    time_matches = re.finditer(r'\b\d{1,2}:\d{2}\s*(?:AM|PM|am|pm)\b', scrubbed)
-    for m in time_matches:
-        tm = m.group(0)
-        tokens['[TIME]'] = tm
-        scrubbed = scrubbed.replace(tm, '[TIME]')
-
-    return scrubbed, tokens
+    cleaned = re.sub(
+        r'(?:Avl|Available)\s*(?:Lmt|Limit|Bal|Balance)\s*[:\-]?\s*(?:INR|Rs\.?|₹)?\s*[\d,]+(?:\.\d+)?(?:\s*[;,]?\s*due\s*(?:INR|Rs\.?|₹)?\s*[\d,]+(?:\.\d+)?)?\.?',
+        '',
+        body or '',
+        flags=re.IGNORECASE,
+    )
+    return cleaned.strip(), tokens
 
 def parse_with_llm(scrubbed_body: str, address: str, readable_date: str) -> dict | None:
     api_key = os.environ.get("NVIDIA_API_KEY")
@@ -155,27 +116,39 @@ def parse_with_llm(scrubbed_body: str, address: str, readable_date: str) -> dict
 
     client = OpenAI(
         base_url="https://integrate.api.nvidia.com/v1",
-        api_key=api_key
+        api_key=api_key,
+        timeout=15.0,
+        max_retries=0,
     )
 
     models_to_try = [
-        os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-bolt-e4b"),
-        "z-ai/glm-5.3-flash"
+        os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b"),
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
     ]
 
     for model in models_to_try:
         try:
+            extra_kwargs = (
+                {"extra_body": {"chat_template_kwargs": {"enable_thinking": False}}}
+                if "nemotron" in model.lower()
+                else {}
+            )
             response = client.chat.completions.create(
                 model=model,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": f"SMS sender: {address}\nSMS body: {scrubbed_body}\nDate: {readable_date}"}
+                    {"role": "user", "content": f"SMS Sender: {address}\nSMS Body: {scrubbed_body}\nDate: {readable_date}"}
                 ],
                 temperature=0.0,
-                max_tokens=400
+                max_tokens=800,
+                **extra_kwargs,
             )
-            
-            raw = response.choices[0].message.content.strip()
+
+            content = response.choices[0].message.content
+            if not content:
+                logger.error(f"LLM Parse Error with model {model}: empty content")
+                continue
+            raw = content.strip()
             
             if raw.startswith("```json"): raw = raw[7:]
             if raw.startswith("```"): raw = raw[3:]
@@ -191,30 +164,50 @@ def parse_with_llm(scrubbed_body: str, address: str, readable_date: str) -> dict
     return None
 
 def reconstruct(llm_json: dict, tokens: dict) -> dict:
-    if isinstance(llm_json, dict):
-        return {k: reconstruct(v, tokens) for k, v in llm_json.items()}
-    elif isinstance(llm_json, list):
-        return [reconstruct(i, tokens) for i in llm_json]
-    elif isinstance(llm_json, str):
-        res = llm_json
-        for tk, val in tokens.items():
-            res = res.replace(tk, val)
-        return res
-    else:
-        return llm_json
+    if not llm_json or not isinstance(llm_json, dict):
+        return llm_json or {}
+    
+    res = dict(llm_json)
+    
+    # Clean amount: strip currency prefix/suffixes and commas
+    if "amount" in res:
+        raw_amt = str(res["amount"]).replace(",", "").strip()
+        m = re.search(r'(\d+(?:\.\d+)?)', raw_amt)
+        if m:
+            res["amount"] = m.group(1)
+            
+    # Clean account: extract last 4 digits so XXXXX546792 -> 6792
+    if "account" in res and res["account"]:
+        raw_acct = str(res["account"]).strip()
+        all_digits = "".join(re.findall(r'\d+', raw_acct))
+        if len(all_digits) >= 4:
+            res["account"] = all_digits[-4:]
+        elif all_digits:
+            res["account"] = all_digits
+
+    # Clean to_from & enforce UPI mode when UPI_ prefix or UPI tag is present
+    has_upi_tag = any(str(t).strip().upper() == "UPI" for t in (res.get("tags") or []))
+    if "to_from" in res and res["to_from"]:
+        tf = str(res["to_from"]).strip()
+        if re.match(r'^(?:UPI_|UPI\s+)', tf, flags=re.IGNORECASE):
+            res["mode"] = "UPI"
+            tf = re.sub(r'^(?:UPI_|UPI\s+)', '', tf, flags=re.IGNORECASE).strip()
+        res["to_from"] = tf
+    if has_upi_tag and str(res.get("mode") or "").strip().lower() in ("", "card", "debit"):
+        res["mode"] = "UPI"
+
+    return res
 
 def detect_bank(address: str, configured_banks: list = None) -> str:
     addr_upper = address.upper()
-
-    # 1. Dynamically match against user's configured banks first
+    
+    # Check configured banks first for exact matching
     if configured_banks:
         for b in configured_banks:
-            bname = (b.get('bankName') or '').strip()
-            bname_upper = bname.upper()
-            if bname_upper and (bname_upper in addr_upper or addr_upper.startswith(bname_upper)):
-                return bname
-
-    # 2. Standard bank aliases
+            bname = (b.get('bankName') or '').strip().upper()
+            if bname and (bname in addr_upper or addr_upper.startswith(bname)):
+                return b.get('bankName')
+                
     if 'HDFC' in addr_upper: return 'HDFC'
     if 'SBI' in addr_upper: return 'SBI'
     if 'ONECRD' in addr_upper: return 'ONE'
@@ -223,14 +216,11 @@ def detect_bank(address: str, configured_banks: list = None) -> str:
     if 'ICICI' in addr_upper: return 'ICICI'
     if 'KOTAK' in addr_upper: return 'KOTAK'
     if 'HSBC' in addr_upper: return 'HSBC'
-    if 'PAYTM' in addr_upper: return 'PAYTM'
-    if 'YESB' in addr_upper or 'YES BANK' in addr_upper: return 'YES BANK'
     if 'AMEX' in addr_upper: return 'AMEX'
     if 'RBL' in addr_upper: return 'RBL'
+    if 'PAYTM' in addr_upper: return 'PAYTM'
+    if 'YESB' in addr_upper: return 'YES BANK'
     if 'BOI' in addr_upper: return 'BOI'
-    if 'CANBNK' in addr_upper or 'CANARA' in addr_upper: return 'CANARA'
+    if 'CANBNK' in addr_upper: return 'CANARA'
     if 'UNION' in addr_upper: return 'UNION'
-    if 'FED' in addr_upper: return 'FEDERAL'
-    if 'INDUS' in addr_upper: return 'INDUSIND'
-    if 'SCB' in addr_upper or 'STAN' in addr_upper: return 'SCB'
     return 'Unknown'

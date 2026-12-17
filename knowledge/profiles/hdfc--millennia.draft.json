@@ -1,0 +1,116 @@
+{
+  "profileId": "hdfc--millennia--v1-draft",
+  "catalogId": "hdfc--millennia",
+  "status": "draft",
+  "version": 1,
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hdfc.bank.in/credit-cards/millennia-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review yet"
+  },
+  "reward": {
+    "unit": "cashback",
+    "pointValueInr": 1
+  },
+  "earnRules": [
+    {
+      "id": "brands",
+      "label": "5% cashback on listed brands (Amazon, Flipkart, Myntra, Swiggy, Zomato and more)",
+      "priority": 10,
+      "match": {
+        "categories": [
+          "Shopping",
+          "Food & Dining"
+        ]
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 5
+      },
+      "cap": {
+        "amount": 1000,
+        "unit": "inr_reward",
+        "period": "UNKNOWN"
+      },
+      "note": "Extraction says ₹1,000 per calendar quarter; period unconfirmed."
+    },
+    {
+      "id": "intl",
+      "label": "International transactions",
+      "priority": 30,
+      "match": {
+        "categories": []
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 1
+      },
+      "cap": {
+        "amount": 1000,
+        "unit": "inr_reward",
+        "period": "CYCLE"
+      },
+      "note": "Low confidence: extraction ties a ₹1,000 per statement cycle cap to this row."
+    },
+    {
+      "id": "base",
+      "label": "Other spends",
+      "priority": 999,
+      "match": {
+        "categories": []
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 1
+      },
+      "cap": null,
+      "note": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [
+    {
+      "id": "q-voucher",
+      "label": "Quarterly spend reward",
+      "metric": "total_spend",
+      "period": "CALENDAR_QUARTER",
+      "tiers": [
+        {
+          "threshold": 100000,
+          "reward": "₹1,000 gift voucher or 1 domestic lounge access"
+        }
+      ]
+    }
+  ],
+  "feeWaiver": {
+    "annualFee": 1000,
+    "waiverSpend": 100000,
+    "period": "CARD_YEAR_BEFORE_RENEWAL"
+  },
+  "entitlements": [
+    {
+      "id": "lounge-dom",
+      "label": "Domestic lounge via quarterly spend",
+      "count": 1,
+      "period": "CALENDAR_QUARTER",
+      "tracking": "manual",
+      "condition": "spend ₹1,00,000 or more in the quarter"
+    }
+  ],
+  "fuelSurcharge": {
+    "percent": 1,
+    "txnMin": 400,
+    "txnMax": 5000,
+    "cap": 250,
+    "capPeriod": "CYCLE"
+  },
+  "forexMarkup": null,
+  "welcomeBenefits": "₹500 bonus points on first international transaction, once in first year",
+  "network": null,
+  "reviewFlags": [
+    "Cap period for the 5% rule is unclear (quarter vs statement cycle). Verify in the MITC before relying on it.",
+    "Whether fuel and some categories are excluded from the 1% base was not extracted.",
+    "Fee-waiver spend of ₹1,00,000 agrees with the official fee-waiver table."
+  ]
+}

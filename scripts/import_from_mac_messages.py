@@ -209,8 +209,8 @@ def post_record(api_url: str, user: str, sender: str, body: str, readable_date: 
 
 def main():
     parser = argparse.ArgumentParser(description="Import missing bank SMS from Mac Messages (chat.db)")
-    parser.add_argument("--from-date", default="2026-11-15", help="Start date (YYYY-MM-DD), default 2026-11-15")
-    parser.add_argument("--to-date", default="2026-11-23", help="End date (YYYY-MM-DD), default 2026-11-23")
+    parser.add_argument("--from-date", default="2026-11-23", help="Start date (YYYY-MM-DD), default 2026-11-15")
+    parser.add_argument("--to-date", default="2026-11-24", help="End date (YYYY-MM-DD), default 2026-11-23")
     parser.add_argument("--user", default="Ritam", help="Username for database, default 'Ritam'")
     parser.add_argument("--local", action="store_true", help="Post to local server (http://127.0.0.1:5001)")
     parser.add_argument("--prod", action="store_true", help="Post to production (https://finance---api.vercel.app)")

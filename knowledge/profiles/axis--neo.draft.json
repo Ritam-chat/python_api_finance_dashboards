@@ -1,0 +1,191 @@
+{
+  "profileId": "axis--neo--v1-draft",
+  "catalogId": "axis--neo",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-neo-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "First utility bill payment (activation)",
+      "priority": 10,
+      "rateText": "100% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 100.0
+      },
+      "cap": {
+        "amount": 300.0,
+        "unit": "inr_unverified",
+        "period": "UNKNOWN",
+        "capText": "₹300",
+        "capPeriodText": "first 30 days"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Zomato",
+      "priority": 20,
+      "rateText": "Flat ₹120 off",
+      "earn": {
+        "kind": "text",
+        "value": null
+      },
+      "cap": {
+        "amount": 120.0,
+        "unit": "inr_unverified",
+        "period": "UNKNOWN",
+        "capText": "₹120 per order, twice a month",
+        "capPeriodText": null
+      },
+      "exclusionsText": "minimum spend ₹499"
+    },
+    {
+      "id": "r3",
+      "label": "Paytm utility bills",
+      "priority": 30,
+      "rateText": "5% off",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 150.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹150",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "minimum transaction ₹299"
+    },
+    {
+      "id": "r4",
+      "label": "Blinkit groceries",
+      "priority": 40,
+      "rateText": "10% off",
+      "earn": {
+        "kind": "percent",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 250.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹250",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "minimum spend ₹750"
+    },
+    {
+      "id": "r5",
+      "label": "BookMyShow movies",
+      "priority": 50,
+      "rateText": "10% off",
+      "earn": {
+        "kind": "percent",
+        "value": 10.0
+      },
+      "cap": {
+        "amount": 100.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹100",
+        "capPeriodText": "monthly"
+      },
+      "exclusionsText": "₹25,000 spend in 3 months"
+    },
+    {
+      "id": "r6",
+      "label": "Cleartrip flights",
+      "priority": 60,
+      "rateText": "Flat 7% off",
+      "earn": {
+        "kind": "percent",
+        "value": 7.0
+      },
+      "cap": {
+        "amount": 2000.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹2,000",
+        "capPeriodText": "per use, monthly"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r7",
+      "label": "Cleartrip hotels",
+      "priority": 70,
+      "rateText": "Flat 18% off",
+      "earn": {
+        "kind": "percent",
+        "value": 18.0
+      },
+      "cap": {
+        "amount": 4000.0,
+        "unit": "inr_unverified",
+        "period": "MONTH",
+        "capText": "₹4,000",
+        "capPeriodText": "per use, monthly"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r8",
+      "label": "All spends",
+      "priority": 80,
+      "rateText": "1 EDGE point per ₹200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 1.0,
+        "per": 200.0,
+        "unitText": "EDGE point"
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r2",
+      "text": "minimum spend ₹499"
+    },
+    {
+      "ruleId": "r3",
+      "text": "minimum transaction ₹299"
+    },
+    {
+      "ruleId": "r4",
+      "text": "minimum spend ₹750"
+    },
+    {
+      "ruleId": "r5",
+      "text": "₹25,000 spend in 3 months"
+    }
+  ],
+  "milestones": [],
+  "feeWaiverText": null,
+  "loungeText": null,
+  "fuelSurchargeText": "1%, on cumulative spends of ₹50,000 or more per statement cycle",
+  "forexText": "3.50%",
+  "welcomeBenefitsText": "100% cashback up to ₹300 on first utility bill payment within 30 days",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Fee conflict: the Axis listing page showed NIL under a lifetime-free offer valid to 31 Dec 2026; this product page shows joining ₹250 and a ₹250 annual fee from year 2. Confirm which applies.",
+    "Mostly partner discounts, not earn rates; model as entitlements/offers.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

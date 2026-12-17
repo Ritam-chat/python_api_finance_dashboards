@@ -1,0 +1,69 @@
+{
+  "profileId": "yes--pop-club--v1-draft",
+  "catalogId": "yes--pop-club",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/pop-club-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "1 POPcoin = up to ₹1"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Online transactions",
+      "priority": 10,
+      "rateText": "10 POPcoins per ₹100",
+      "earn": {
+        "kind": "per_spend",
+        "points": 10.0,
+        "per": 100.0,
+        "unitText": "POPcoins"
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "All other transactions",
+      "priority": 20,
+      "rateText": "2 POPcoins per ₹100",
+      "earn": {
+        "kind": "per_spend",
+        "points": 2.0,
+        "per": 100.0,
+        "unitText": "POPcoins"
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [
+    {
+      "period": null,
+      "spendText": "₹1.5 lakh",
+      "rewardText": "1,500 POPcoins"
+    }
+  ],
+  "feeWaiverText": "Annual fee waived above ₹1.5 lakh annual spend",
+  "loungeText": null,
+  "fuelSurchargeText": "1% (no range or cap stated)",
+  "forexText": null,
+  "welcomeBenefitsText": "400 POPcoins as cashback if annual spend is below ₹1.5 lakh",
+  "network": "RuPay",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Listing showed joining ₹0 and annual ₹399; page also advertises 'lifetime free' in its meta. Confirm the fee condition.",
+    "10 POPcoins per ₹100 at 'up to ₹1' each would be 10%; treat the value as a ceiling and verify the MITC.",
+    "Online-transaction exclusions and caps not stated.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

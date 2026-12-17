@@ -1,0 +1,69 @@
+{
+  "profileId": "yes--paisasave--v1-draft",
+  "catalogId": "yes--paisasave",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/paisabazaar-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "1 RP = INR 1"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Dining and travel",
+      "priority": 10,
+      "rateText": "6% cashback (12 reward points per INR 200)",
+      "earn": {
+        "kind": "percent",
+        "value": 6.0
+      },
+      "cap": {
+        "amount": 3000.0,
+        "unit": "UNKNOWN",
+        "period": "CYCLE",
+        "capText": "3000",
+        "capPeriodText": "statement cycle"
+      },
+      "exclusionsText": "long MCC list including EMI, utility, insurance, fuel, rent, wallet loads, education, jewellery, government, hospitals, pharmacy, tolls, railways, telecom, automotive, professional and business services (full list in the source)"
+    },
+    {
+      "id": "r2",
+      "label": "Other spends",
+      "priority": 20,
+      "rateText": "1% cashback (2 reward points per INR 200)",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "long MCC list including EMI, utility, insurance, fuel, rent, wallet loads, education, jewellery, government, hospitals, pharmacy, tolls, railways, telecom, automotive, professional and business services (full list in the source)"
+    }
+  ],
+  "milestones": [],
+  "feeWaiverText": "Waived on retail spends of INR 1,20,000 in the card anniversary year (and renewal fee for the following year)",
+  "loungeText": null,
+  "fuelSurchargeText": "1% (no range or cap stated)",
+  "forexText": null,
+  "welcomeBenefitsText": null,
+  "network": "Mastercard",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "The 3000 cap: unit unclear (points or rupees of spend); period is the statement cycle.",
+    "The exclusion list is long; store the issuer's MCC list when normalizing.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

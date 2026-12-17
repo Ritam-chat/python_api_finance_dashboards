@@ -9,3 +9,4 @@ venv
 .DS_Store
 .vercel
 .env*
+app_data/*.json

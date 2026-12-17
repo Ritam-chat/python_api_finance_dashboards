@@ -1,0 +1,88 @@
+{
+  "profileId": "axis--indigo--v1-draft",
+  "catalogId": "axis--indigo",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.axis.bank.in/cards/credit-card/indigo-axis-bank-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "IndiGo channels",
+      "priority": 10,
+      "rateText": "3 BluChips per ₹100",
+      "earn": {
+        "kind": "per_spend",
+        "points": 3.0,
+        "per": 100.0,
+        "unitText": "BluChips"
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Groceries and dining",
+      "priority": 20,
+      "rateText": "2 BluChips per ₹100",
+      "earn": {
+        "kind": "per_spend",
+        "points": 2.0,
+        "per": 100.0,
+        "unitText": "BluChips"
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "All eligible categories",
+      "priority": 30,
+      "rateText": "1 BluChip per ₹100",
+      "earn": {
+        "kind": "per_spend",
+        "points": 1.0,
+        "per": 100.0,
+        "unitText": "BluChip"
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [
+    {
+      "period": null,
+      "spendText": "₹1.5 lakh",
+      "rewardText": "1,200 BluChips"
+    },
+    {
+      "period": null,
+      "spendText": "₹3 lakh",
+      "rewardText": "1,200 BluChips"
+    }
+  ],
+  "feeWaiverText": null,
+  "loungeText": "1 domestic per quarter on ₹50,000 spend in the preceding 3 months",
+  "fuelSurchargeText": "1%, on cumulative fuel spends of ₹50,000 or more in a statement period",
+  "forexText": "3.50%",
+  "welcomeBenefitsText": "1,200 BluChips voucher on payment of the joining fee",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Rewards are airline currency (BluChips), so a rupee value needs the owner's fixed rate per point.",
+    "Milestone periods are not stated (annual vs card year).",
+    "Annual-fee waiver condition not found.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

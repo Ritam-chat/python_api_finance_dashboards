@@ -1,0 +1,67 @@
+{
+  "profileId": "idfc--first-wow--v1-draft",
+  "catalogId": "idfc--first-wow",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.idfcfirst.bank.in/credit-card/wow",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": "₹0.25"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "General transactions",
+      "priority": 10,
+      "rateText": "4 reward points per ₹200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 4.0,
+        "per": 200.0,
+        "unitText": "reward points"
+      },
+      "cap": null,
+      "exclusionsText": "insurance, utilities, FASTag, railway, EMI, cash withdrawals, fuel, fees and charges"
+    },
+    {
+      "id": "r2",
+      "label": "Insurance, utilities, FASTag",
+      "priority": 20,
+      "rateText": "1 reward point per ₹200",
+      "earn": {
+        "kind": "per_spend",
+        "points": 1.0,
+        "per": 200.0,
+        "unitText": "reward point"
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "insurance, utilities, FASTag, railway, EMI, cash withdrawals, fuel, fees and charges"
+    }
+  ],
+  "milestones": [],
+  "feeWaiverText": "Annual fee waived on ₹1.5 lakh annual spend (page text; conflicts with ₹0 fee)",
+  "loungeText": "1 per quarter on a monthly spend of ₹20,000",
+  "fuelSurchargeText": null,
+  "forexText": "0%",
+  "welcomeBenefitsText": "Benefits worth ₹5,000+ including discounts and trip cancellation cover up to ₹10,000 (2 per year)",
+  "network": "Visa Infinite",
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Fee is described as ₹0 and also has a ₹1.5 lakh waiver condition; confirm whether any fee applies.",
+    "FD-backed card: the FD requirement and credit limit rules are not captured.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

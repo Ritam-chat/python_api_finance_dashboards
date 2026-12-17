@@ -1,0 +1,69 @@
+{
+  "profileId": "yes--select--v1-draft",
+  "catalogId": "yes--select",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.yes.bank.in/personal-banking/yes-individual/cards/credit-cards/select-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Online shopping",
+      "priority": 10,
+      "rateText": "accelerated rewards (no number)",
+      "earn": {
+        "kind": "text",
+        "value": null
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r2",
+      "label": "Dining",
+      "priority": 20,
+      "rateText": "exclusive rewards (no number)",
+      "earn": {
+        "kind": "text",
+        "value": null
+      },
+      "cap": null,
+      "exclusionsText": null
+    },
+    {
+      "id": "r3",
+      "label": "Travel",
+      "priority": 30,
+      "rateText": "exclusive rewards (no number)",
+      "earn": {
+        "kind": "text",
+        "value": null
+      },
+      "cap": null,
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [],
+  "milestones": [],
+  "feeWaiverText": null,
+  "loungeText": "Access included (conditions not stated)",
+  "fuelSurchargeText": null,
+  "forexText": "3.50%",
+  "welcomeBenefitsText": null,
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Insufficient data: the product page text has no numeric rates, caps or fees. Page meta mentions 2X rewards on shopping and purchase protection up to INR 50,000 (not extracted as a rule). Use the issuer's fees-and-charges / MITC PDF.",
+    "The listing showed joining ₹599 and annual ₹599; the product page did not state fees.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

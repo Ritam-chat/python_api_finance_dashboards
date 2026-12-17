@@ -1,0 +1,111 @@
+{
+  "profileId": "axis--ace--v1-draft",
+  "catalogId": "axis--ace",
+  "status": "draft",
+  "version": 1,
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-ace-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review yet"
+  },
+  "reward": {
+    "unit": "cashback",
+    "pointValueInr": null
+  },
+  "earnRules": [
+    {
+      "id": "util",
+      "label": "Utility bills, DTH and mobile recharges via Google Pay",
+      "priority": 10,
+      "match": {
+        "categories": [
+          "Bills",
+          "Recharge"
+        ]
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 5
+      },
+      "cap": {
+        "amount": 500,
+        "unit": "inr_reward",
+        "period": "CYCLE"
+      },
+      "note": "Official extraction says ₹500 per statement; no cashback on fuel."
+    },
+    {
+      "id": "food",
+      "label": "Swiggy, Zomato, Ola",
+      "priority": 20,
+      "match": {
+        "categories": [
+          "Food & Dining",
+          "Transport"
+        ]
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 4
+      },
+      "cap": null,
+      "note": "No cap stated in extraction."
+    },
+    {
+      "id": "base",
+      "label": "All other spends",
+      "priority": 999,
+      "match": {
+        "categories": []
+      },
+      "earn": {
+        "kind": "percent",
+        "value": 1.5
+      },
+      "cap": null,
+      "note": null
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "x-fuel",
+      "label": "No cashback on fuel",
+      "match": {
+        "categories": [
+          "Fuel"
+        ]
+      },
+      "appliesTo": [
+        "earn"
+      ]
+    }
+  ],
+  "milestones": [],
+  "feeWaiver": {
+    "note": "Extraction: waived on spends of ₹10,000 within 45 days of card set-up. Annual-fee waiver spend not stated."
+  },
+  "entitlements": [
+    {
+      "id": "lounge-dom",
+      "label": "Domestic lounge visits",
+      "count": 4,
+      "period": "CALENDAR_YEAR",
+      "tracking": "manual"
+    }
+  ],
+  "fuelSurcharge": {
+    "percent": 1,
+    "txnMin": 400,
+    "txnMax": 4000,
+    "cap": null
+  },
+  "forexMarkup": "3.5%",
+  "welcomeBenefits": null,
+  "network": null,
+  "reviewFlags": [
+    "The ₹500 per statement cap appears only on the 5% row of the official page. Whether it is shared with the 4% row is not stated there; confirm in the issuer's MITC.",
+    "Annual-fee waiver spend not found; do not assume.",
+    "The 'via Google Pay' channel condition is not modelled by category alone."
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "profileId": "hdfc--swiggy-orange--v1-draft",
+  "catalogId": "hdfc--swiggy-orange",
+  "status": "draft",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-ornge-hdfc-bank-credit-card/pdf/swiggy-orange.pdf",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "pointValueText": null
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Swiggy app (food delivery, Instamart, Dineout)",
+      "priority": 10,
+      "rateText": "5% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 1500.0,
+        "unit": "inr_unverified",
+        "period": "CYCLE",
+        "capText": "Rs.1500",
+        "capPeriodText": "per billing cycle"
+      },
+      "exclusionsText": "Swiggy Money wallet, Swiggy liquor, other categories as decided later"
+    },
+    {
+      "id": "r2",
+      "label": "Select online merchants and categories",
+      "priority": 20,
+      "rateText": "5% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 1500.0,
+        "unit": "inr_unverified",
+        "period": "CYCLE",
+        "capText": "Rs.1500",
+        "capPeriodText": "per billing cycle"
+      },
+      "exclusionsText": "see Table 2.3 in the terms for inclusions"
+    },
+    {
+      "id": "r3",
+      "label": "Cleartrip",
+      "priority": 30,
+      "rateText": "5% cashback + 6.35% instant discount on flights, 20% on hotels",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 1500.0,
+        "unit": "inr_unverified",
+        "period": "CYCLE",
+        "capText": "Rs.1500",
+        "capPeriodText": "per billing cycle"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r4",
+      "label": "Nykaa",
+      "priority": 40,
+      "rateText": "5% cashback + 5% instant discount",
+      "earn": {
+        "kind": "percent",
+        "value": 5.0
+      },
+      "cap": {
+        "amount": 1500.0,
+        "unit": "inr_unverified",
+        "period": "CYCLE",
+        "capText": "Rs.1500",
+        "capPeriodText": "per billing cycle"
+      },
+      "exclusionsText": null
+    },
+    {
+      "id": "r5",
+      "label": "Other categories",
+      "priority": 50,
+      "rateText": "1% cashback",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": {
+        "amount": 1000.0,
+        "unit": "inr_unverified",
+        "period": "CYCLE",
+        "capText": "Rs.1000",
+        "capPeriodText": "per billing cycle"
+      },
+      "exclusionsText": "fuel, rent, jewellery, government, gaming, education, EMI, wallet"
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "Swiggy Money wallet, Swiggy liquor, other categories as decided later"
+    },
+    {
+      "ruleId": "r2",
+      "text": "see Table 2.3 in the terms for inclusions"
+    },
+    {
+      "ruleId": "r5",
+      "text": "fuel, rent, jewellery, government, gaming, education, EMI, wallet"
+    }
+  ],
+  "milestones": [],
+  "feeWaiverText": "Renewal waiver spend ₹1,50,000 per year (HDFC fee-waiver table)",
+  "loungeText": null,
+  "fuelSurchargeText": null,
+  "forexText": null,
+  "welcomeBenefitsText": "12-month Swiggy One membership on activation (card listing page)",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Source: HDFC's official terms PDF for Swiggy Ornge, plus the official listing card text. The Ornge product page itself was not scraped yet.",
+    "Whether the Rs.1500 cap is shared across the Swiggy, online, Cleartrip and Nykaa rows is not stated in the extract; read Table 2.3 and the cap clauses.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "profileId": "hdfc--tata-neu-plus--v1-draft",
+  "catalogId": "hdfc--tata-neu-plus",
+  "status": "approved",
+  "version": 1,
+  "normalization": "automatic; numbers parsed from text, original text kept in *Text fields",
+  "source": {
+    "type": "issuer_product_page",
+    "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+    "scrapedOn": "2026-11-29",
+    "extraction": "Firecrawl JSON extraction, no human review"
+  },
+  "reward": {
+    "unit": "points",
+    "pointValueInr": 1.0,
+    "pointValueText": "1 NeuCoin = ₹1"
+  },
+  "earnRules": [
+    {
+      "id": "r1",
+      "label": "Tata Neu and partner Tata brands, non-EMI spends",
+      "priority": 10,
+      "match": {
+        "merchantRegex": "(tata\\s*(neu|cliq|1mg|play|motors|pay|power|sky)|bigbasket|croma|westside|zudio|tanishq|titan|caratlane|zoya|mia|fastrack|helios|cult\\.?fit|star\\s*bazaar|qmin|air\\s*india|ihcl|taj|vivanta|seleqtions|ginger)"
+      },
+      "rateText": "2% back as NeuCoins",
+      "earn": {
+        "kind": "percent",
+        "value": 2.0
+      },
+      "cap": {
+        "amount": 1000.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "1,000 NeuCoins",
+        "capPeriodText": "per month"
+      },
+      "exclusionsText": "fuel, wallet, rental, government, online gaming"
+    },
+    {
+      "id": "r2",
+      "label": "Eligible UPI spends",
+      "priority": 20,
+      "rateText": "up to 1% as NeuCoins",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": {
+        "amount": 500.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "500 NeuCoins",
+        "capPeriodText": "per calendar month"
+      },
+      "exclusionsText": "fuel, wallet, rental, government, online gaming"
+    },
+    {
+      "id": "r3",
+      "label": "Utility, telecom and cable (non-Tata brands) and merchant EMI spends",
+      "priority": 30,
+      "rateText": "1% as NeuCoins",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": {
+        "amount": 2000.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "2,000 NeuCoins",
+        "capPeriodText": "per calendar month"
+      },
+      "exclusionsText": "education payments through third-party apps"
+    },
+    {
+      "id": "r4",
+      "label": "Insurance",
+      "priority": 40,
+      "match": {
+        "categories": ["Insurance"]
+      },
+      "rateText": "1% as NeuCoins",
+      "earn": {
+        "kind": "percent",
+        "value": 1.0
+      },
+      "cap": {
+        "amount": 2000.0,
+        "unit": "points",
+        "period": "MONTH",
+        "capText": "2,000 NeuCoins",
+        "capPeriodText": "per month"
+      },
+      "exclusionsText": null
+    }
+  ],
+  "exclusions": [
+    {
+      "ruleId": "r1",
+      "text": "fuel, wallet, rental, government, online gaming"
+    },
+    {
+      "ruleId": "r2",
+      "text": "fuel, wallet, rental, government, online gaming"
+    },
+    {
+      "ruleId": "r3",
+      "text": "education payments through third-party apps"
+    }
+  ],
+  "milestones": [],
+  "feeWaiverText": "Spend ₹1,00,000 or more in a year before renewal date",
+  "loungeText": "1 domestic per calendar quarter (up to 4 per year) on ₹50,000 spend in the quarter",
+  "fuelSurchargeText": "1% for ₹400 to ₹5,000 transactions, max ₹250 per statement cycle",
+  "forexText": null,
+  "welcomeBenefitsText": "499 NeuCoins (reversal of first-year fee) on first transaction within 30 days",
+  "network": null,
+  "reviewFlags": [
+    "Raw extraction, not yet normalized to the profile schema (technical spec 5.2).",
+    "Verify every number against the issuer's MITC before approval.",
+    "Extracted imageUrl is a page banner, not the card face. Use the seed file's card image instead.",
+    "Rates for Tata partner brands vs other brands are described differently across rows; the extractor attached the category label 'Grocery' to a rule that reads as Tata-brand spend. Re-read the page and MITC.",
+    "Insurance row has a cap but no rate.",
+    "Normalized automatically: rates with kind 'text' or caps with unit 'UNKNOWN'/'inr_unverified' need a human check against the MITC."
+  ]
+}
